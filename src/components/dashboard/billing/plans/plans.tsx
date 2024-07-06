@@ -11,6 +11,7 @@ export async function Plans({
   currentPlan?: NewPlan;
 }) {
   let allPlans: NewPlan[] = await db.select().from(plans);
+
   const userSubscriptions = await getUserSubscriptions();
 
   // Do not show plans if the user already has a valid subscription.

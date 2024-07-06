@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Sidebar } from "@/components/dashboard/sidebar";
 import { Toaster } from "@/components/toaster";
+import * as Sentry from "@sentry/nextjs";
 
 export const metadata: Metadata = {
   title: "Dashboard | Lemon Squeezy Next.js Billing Template",
@@ -12,6 +13,11 @@ export default function DashboardLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  console.log("====its a test===", process.env.SENTRY_DSN);
+  Sentry.captureException(new Error("This is a test error"));
+
+
   return (
     <>
       {/* Load the Lemon Squeezy's Lemon.js script before the page is interactive. */}

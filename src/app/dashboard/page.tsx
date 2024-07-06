@@ -38,7 +38,7 @@ export default async function Page() {
             Lemon Squeezy SDK.
           </p>
 
-          <SetupWebhookButton disabled={hasWh} />
+          <SetupWebhookButton disabled={false} />
         </>
       )}
     </DashboardContent>

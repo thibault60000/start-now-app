@@ -1,4 +1,18 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {};
+import { withSentryConfig } from "@sentry/nextjs";
 
-export default nextConfig;
+const nextConfig = {
+  reactStrictMode: true,
+};
+/** @type {import('next').NextConfig} */
+export default withSentryConfig(
+  nextConfig,
+  {
+    silent: false,
+    org: "lemonsqueezy-sw",
+    project: "javascript-nextjs",
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+  },
+  {
+    automaticVercelMonitors: true,
+  },
+);

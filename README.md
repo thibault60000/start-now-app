@@ -1,57 +1,50 @@
 # Next.js Billing App with Lemon Squeezy
 
-This Next.js demo app can be used as a base for building subscription-based SaaS apps.
-
-Just clone this repo and build your app alongside the ready-made auth and billing.
-
-Using the following stack:
-
-- Framework - [Next.js 14](https://nextjs.org)
-- Language - [TypeScript](https://www.typescriptlang.org)
-- Billing - [Lemon Squeezy](https://lemonsqueezy.com)
-- Auth (GitHub OAuth) - [Auth.js v5](https://authjs.dev)
-- ORM - [Drizzle](https://orm.drizzle.team/)
-- Styling - [Tailwind CSS](https://tailwindcss.com)
-- Components - [Wedges](https://www.lemonsqueezy.com/wedges/docs)
-- Serverless Postgres - [Neon](https://neon.tech/)
-- Linting - [ESLint](https://eslint.org)
-- Formatting - [Prettier](https://prettier.io)
-
-This template uses the [Next.js App Router](https://nextjs.org/docs/app). This includes support for enhanced layouts, colocation of components, tests, and styles, component-level data fetching, and more.
-
 Compatbile with [Vercel Edge Functions](https://vercel.com/docs/functions/runtimes/edge-runtime) and serverless deployments.
 
-## Customer Portal vs Integrated Billing
+## Features
 
-Keep in mind that Lemon Squeezy comes with inbuilt [Customer Portal](https://www.lemonsqueezy.com/features/customer-portal) that covers all the features from this app and more.
+⚡ [Next.js](https://nextjs.org)
 
-Nonetheless, should you seek a billing solution more closely integrated with your SaaS platform, this template serves as a foundation for creating a seamless, integrated SaaS billing system.
+- 🔥 Type checking Typescript
+- 💎 Integrate with TailwindCss
+- 🔒 Authentication with Auth.JS
+- 🍋 Payment as subscription with LemonSqueezy
+- 👤 Passwordless Authentication with Social Auth (Google, Github,...etc)
+- 📦 Type-safe ORM with DrizzleORM, compatible with PostgreSQL, SQLite, and MySQL
+- 🔴 Validation library with Zod
+- 📏 Linter with Eslint
+- 💖 Code Formatter with Prettier
+- 🦊 Husky for Git Hooks
+- 🚫 Lint-staged for running linters on Git staged files
+- 🚓 Lint git commit with Commitlint
+- 📓 Write standard compliant commit messages with Commitizen
+- 🧪 Integration and E2E Testing with Playwright
+- 👷 Run tests on pull request with GitHub Actions
+- 🚨 Error Monitoring with Sentry
+- 🖥️ Monitoring as Code with Checkly
+- 🔍 Visual testing with Percy
+- 🗂 VSCode configuration: Debug, Settings, Tasks and Extensions
+- ⌘ Database exploration with Drizzle Studio and CLI migration tool with Drizzle Kit
+-
 
 ## Prerequisites
 
 ### 1. Lemon Squeezy Account and Store
 
-You need a Lemon Squeezy account and store. If you don't have one already, sign up at [Lemon Squeezy](https://app.lemonsqueezy.com/register).
+Create account on [LemonSqueezy](https://app.lemonsqueezy.com/register).
 
 ### 2. Neon Account
 
-This template uses Neon + Drizzle ORM for serverless Postgres, making it compatible with the Vercel Edge functions. If you don't have an account, you can sign up for free at [Neon](https://neon.tech/).
+Neon + Drizzle ORM for serverless Postgres, making it compatible with the Vercel Edge functions. 
+Create account on [Neon](https://neon.tech/).
 
 ## Getting Started
 
-### 1. Clone the Repo
-
-Start by cloning this repo to your local machine and navigating into the directory.
-
-### 2. Install Dependencies
-
-Then, install the project dependencies:
 
 ```bash
 pnpm install
 ```
-
-### 3. Set Environment Variables
 
 Copy the `.env.example` file to `.env`:
 
@@ -61,32 +54,16 @@ cp .env.example .env
 
 Then, fill in the environment variables:
 
-```
-LEMONSQUEEZY_API_KEY=
-LEMONSQUEEZY_STORE_ID=
-LEMONSQUEEZY_WEBHOOK_SECRET=
-
-WEBHOOK_URL=
-
-POSTGRES_URL=
-
-AUTH_GITHUB_ID=
-AUTH_GITHUB_SECRET=
-
-AUTH_SECRET=
-
-AUTH_URL=
-
-NEXT_PUBLIC_APP_URL=
-```
 
 #### Lemon Squeezy
 
-Once you have created an account and store on Lemon Squeezy, make sure you're in **Test mode**, then go to [Settings > API](https://app.lemonsqueezy.com/settings/api) and create a new API key. Copy the key and paste it into `.env` file where it says `LEMONSQUEEZY_API_KEY=`.
+- Make sure you're in **Test mode**
+- Create API Key  on [Settings > API](https://app.lemonsqueezy.com/settings/api) 
+- Copy the key and paste it into `.env` file where it says `LEMONSQUEEZY_API_KEY=`.
 
-You will also need the store ID from Lemon Squeezy for `LEMONSQUEEZY_STORE_ID`, which you can find in the list at [Settings > Stores](https://app.lemonsqueezy.com/settings/stores).
+- Create a Store and copy/past `LEMONSQUEEZY_STORE_ID`, on [Settings > Stores](https://app.lemonsqueezy.com/settings/stores).
 
-Finally, you will need to add a random webhook secret in `LEMONSQUEEZY_WEBHOOK_SECRET`. A webhook secret is a security key that ensures data received from a webhook is genuine and unaltered, safeguarding against unauthorized access.
+- Generate a random webhook secret in `LEMONSQUEEZY_WEBHOOK_SECRET`. A webhook secret is a security key that ensures data received from a webhook is genuine and unaltered, safeguarding against unauthorized access.
 
 #### Webhook URL
 
@@ -94,7 +71,7 @@ Your local app will need to be able to receive webhook events, which means creat
 
 This is not available when running your site on its local server without some sort of tunnel.
 
-An easy way to set one up is using a service like [ngrok](https://ngrok.com/) or an app like [LocalCan](https://www.localcan.com/).
+An easy way to set one up is using a service like [ngrok](https://ngrok.com/)
 
 Once you are provided a URL by these services, simply add that in your `.env` file where it says `WEBHOOK_URL=`.
 

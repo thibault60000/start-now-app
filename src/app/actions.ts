@@ -197,6 +197,7 @@ export async function syncPlans() {
     for (const v of allVariants) {
       const variant = v.attributes;
 
+
       // Skip draft variants or if there's more than one variant, skip the default
       // variant. See https://docs.lemonsqueezy.com/api/variants
       if (
@@ -211,6 +212,7 @@ export async function syncPlans() {
       const productName =
         (await getProduct(variant.product_id)).data?.data.attributes.name ?? "";
 
+      console.log("productName", productName);
       // Fetch the Price object.
       const variantPriceObject = await listPrices({
         filter: {

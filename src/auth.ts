@@ -12,7 +12,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   callbacks: {
     authorized: ({ request: { nextUrl }, auth: midAuth }) => {
-      console.log("authorized callback", nextUrl.pathname, midAuth?.user?.email)
+      console.log(
+        "authorized callback",
+        nextUrl.pathname,
+        midAuth?.user?.email,
+      );
       const isLoggedIn = Boolean(midAuth?.user);
       const isOnDashboard = nextUrl.pathname.startsWith("/dashboard");
 
