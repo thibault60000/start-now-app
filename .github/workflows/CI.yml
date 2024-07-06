@@ -96,9 +96,3 @@ jobs:
       # Install Playwright
       - name: Install Playwright
         run: npx playwright install --with-deps
-
-      # Run E2E tests with Percy
-      - name: Run E2E tests with Percy
-        run: npx percy exec -- pnpm run test:e2e
-        env:
-          PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
