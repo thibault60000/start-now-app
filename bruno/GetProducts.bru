@@ -1,0 +1,19 @@
+meta {
+  name: GetProducts
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://api.lemonsqueezy.com/v1/products?filter%5Bstore_id%5D=107491&include=variants&page%5Bnumber%5D=1&page%5Bsize%5D=10&sort=name
+  body: none
+  auth: none
+}
+
+query {
+  filter%5Bstore_id%5D: 107491
+  include: variants
+  page%5Bnumber%5D: 1
+  page%5Bsize%5D: 10
+  sort: name
+}

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/prefer-optional-chain -- allow */
 import { type Subscription } from "@lemonsqueezy/lemonsqueezy.js";
 import { getUserSubscriptions, syncPlans } from "@/app/actions";
 import { db, plans, type NewPlan } from "@/db/schema";
@@ -11,6 +10,7 @@ export async function Plans({
   currentPlan?: NewPlan;
 }) {
   let allPlans: NewPlan[] = await db.select().from(plans);
+
   const userSubscriptions = await getUserSubscriptions();
 
   // Do not show plans if the user already has a valid subscription.
