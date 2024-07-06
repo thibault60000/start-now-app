@@ -22,9 +22,11 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node-version }}
-          cache: "npm"
-      - run: npm ci
-      - run: npm run build
+          cache: 'pnpm'
+      - name: Install pnpm
+        run: npm install -g pnpm
+      - run: pnpm install
+      - run: pnpm run build
 
   test:
     strategy:
@@ -42,8 +44,10 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node-version }}
-          cache: "npm"
-      - run: npm ci
+          cache: 'pnpm'
+      - name: Install pnpm
+        run: npm install -g pnpm
+      - run: pnpm install
 
       # sentry
       - name: Set SENTRY_AUTH_TOKEN env if secret exists
@@ -54,7 +58,7 @@ jobs:
 
       # build
       - name: Build Next.js for E2E tests
-        run: npm run build
+        run: pnpm run build
 
       # commitlint
       - if: github.event_name == 'pull_request'
@@ -63,7 +67,7 @@ jobs:
 
       # lint
       - name: Linter
-        run: npm run lint
+        run: pnpm run lint
 
       # playwright
       - name: Install Playwright (used for Storybook and E2E tests)
@@ -71,6 +75,6 @@ jobs:
 
       # percy
       - name: Run E2E tests
-        run: npx percy exec -- npm run test:e2e
+        run: npx percy exec -- pnpm run test:e2e
         env:
           PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
