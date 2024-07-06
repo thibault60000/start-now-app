@@ -209,7 +209,6 @@ export async function syncPlans() {
       const productName =
         (await getProduct(variant.product_id)).data?.data.attributes.name ?? "";
 
-      console.log("productName", productName);
       // Fetch the Price object.
       const variantPriceObject = await listPrices({
         filter: {

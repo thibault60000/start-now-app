@@ -13,12 +13,11 @@ export default function Home() {
         </div>
 
         <h1 className="text-balance text-3xl text-surface-900 lg:text-4xl">
-          Sign in to Lemon Stand
+          Se connecter
         </h1>
 
         <p className="text-balance text-lg text-surface-500">
-          Lemon Stand is a Next.js billing app template powered by Lemon
-          Squeezy.
+          Plateforme SaaS de test
         </p>
 
         <form
@@ -34,7 +33,7 @@ export default function Home() {
             shape="pill"
             variant="primary"
           >
-            Sign in with GitHub
+            Se connecter avec GitHub
           </SubmitButton>
         </form>
       </main>
@@ -52,23 +51,12 @@ export default function Home() {
 
           <footer className="mt-auto flex flex-wrap items-center justify-center gap-4 text-sm text-surface-400">
             <a
-              href="https://github.com/lmsqueezy/nextjs-billing"
+             href="https://docs.lemonsqueezy.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-surface-400 hover:text-surface-600 hover:underline"
             >
-              View on GitHub ↗
-            </a>
-
-            <span>&bull;</span>
-
-            <a
-              href="https://docs.lemonsqueezy.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-surface-400 hover:text-surface-600 hover:underline"
-            >
-              Lemon Squeezy Docs ↗
+             Propulsé par lemon squeezy
             </a>
           </footer>
         </div>

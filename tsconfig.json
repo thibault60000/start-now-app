@@ -14,6 +14,7 @@
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "incremental": true,
+    "types": ["@types/accepts"],
     "plugins": [
       {
         "name": "next"

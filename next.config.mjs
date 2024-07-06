@@ -11,7 +11,6 @@ const sentryConfig = {
   silent: false,
   // silent: !process.env.CI,
   // widenClientFileUpload: true,
-  hideSourceMaps: true,
   disableLogger: true,
   automaticVercelMonitors: true,
 };
