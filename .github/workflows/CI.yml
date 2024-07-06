@@ -11,22 +11,28 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x, 22.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     name: Build with ${{ matrix.node-version }}
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v2
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'pnpm'
+
       - name: Install pnpm
-        run: npm install -g pnpm
-      - run: pnpm install
-      - run: pnpm run build
+        run: npm install -g pnpm@latest
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build
 
   test:
     strategy:
@@ -37,44 +43,49 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v3
         with:
           fetch-depth: 0 # Retrieve Git history, needed to verify commits
+
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v2
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'pnpm'
-      - name: Install pnpm
-        run: npm install -g pnpm
-      - run: pnpm install
 
-      # sentry
-      - name: Set SENTRY_AUTH_TOKEN env if secret exists
+      - name: Install pnpm
+        run: npm install -g pnpm@latest
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Sentry
+      - name: Set SENTRY_AUTH_TOKEN environment variable
         run: |
           if [[ -n "${{ secrets.SENTRY_AUTH_TOKEN }}" ]]; then
             echo "SENTRY_AUTH_TOKEN=${{ secrets.SENTRY_AUTH_TOKEN }}" >> $GITHUB_ENV
           fi
 
-      # build
-      - name: Build Next.js for E2E tests
+      # Build
+      - name: Build Next.js 
         run: pnpm run build
 
-      # commitlint
+      # Validate commits
       - if: github.event_name == 'pull_request'
-        name: Validate all commits from PR
+        name: Validate all commits
         run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
-      # lint
+      # Linting
       - name: Linter
         run: pnpm run lint
 
-      # playwright
-      - name: Install Playwright (used for Storybook and E2E tests)
+      # Install Playwright
+      - name: Install Playwright
         run: npx playwright install --with-deps
 
-      # percy
-      - name: Run E2E tests
+      # Run E2E tests with Percy
+      - name: Run E2E tests with Percy
         run: npx percy exec -- pnpm run test:e2e
         env:
           PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
