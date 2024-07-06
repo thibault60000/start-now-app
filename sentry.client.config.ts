@@ -3,16 +3,15 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from "@sentry/nextjs";
-import * as Spotlight from "@spotlightjs/spotlight";
-
+import * as Spotlight from '@spotlightjs/spotlight';
 Sentry.init({
-  dsn: process.env.SENTRY_DSN,
+  dsn: "https://d88fc684be7b0d1eda4873fa4c72a6c8@o4507556373921792.ingest.de.sentry.io/4507556382048336",
 
   // Adjust this value in production, or use tracesSampler for greater control
   tracesSampleRate: 1,
 
   // Setting this option to true will print useful information to the console while you're setting up Sentry.
-  debug: false,
+  debug: true,
 
   replaysOnErrorSampleRate: 1.0,
 
@@ -28,8 +27,9 @@ Sentry.init({
       blockAllMedia: true,
     }),
   ],
+
 });
 
-if (process.env.NODE_ENV === "development") {
+if (process.env.NODE_ENV === 'development') {
   Spotlight.init();
 }
