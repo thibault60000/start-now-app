@@ -6,23 +6,39 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read # to fetch code (actions/checkout)
+
 jobs:
   build:
-    strategy:
-      matrix:
-        node-version: [20, 21]
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-${{ matrix.platform }}-${{ matrix.node }}
+      cancel-in-progress: true
 
-    name: Build with ${{ matrix.node-version }}
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node:
+          - '18.12'
+          - '20'
+          - '21'
+        platform:
+          - ubuntu-latest
+          - windows-latest
+
+    name: '${{matrix.platform}} / Node.js ${{ matrix.node }}'
+    runs-on: ${{matrix.platform}}
 
     steps:
       - name: Checkout Commit
         uses: actions/checkout@v4
+
       - name: Install pnpm
         uses: pnpm/action-setup@v4.0.0
         with:
           version: next-9
           standalone: true
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -30,8 +46,10 @@ jobs:
           cache: 'pnpm'
       - name: Install npm@7
         run: npm add --global npm@7
+
       - name: pnpm install
         run: pnpm install
+
       - name: Audit
         run: pnpm audit
 
