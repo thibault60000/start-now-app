@@ -130,7 +130,6 @@ export async function setupWebhook() {
   }
   webhookUrl += "api/webhook";
 
-  // eslint-disable-next-line no-console -- allow
   console.log("Setting up a webhook on Lemon Squeezy (Test Mode)...");
 
   // Do not set a webhook on Lemon Squeezy if it already exists.
@@ -152,7 +151,7 @@ export async function setupWebhook() {
     webhook = newWebhook.data?.data;
   }
 
-  // eslint-disable-next-line no-console -- allow
+
   console.log(`Webhook ${webhook?.id} created on Lemon Squeezy.`);
 }
 
@@ -168,7 +167,7 @@ export async function syncPlans() {
 
   // Helper function to add a variant to the productVariants array and sync it with the database.
   async function _addVariant(variant: NewPlan) {
-    // eslint-disable-next-line no-console -- allow
+
     console.log(`Syncing variant ${variant.name} with the database...`);
 
     // Sync the variant with the plan in the database.
@@ -177,7 +176,6 @@ export async function syncPlans() {
       .values(variant)
       .onConflictDoUpdate({ target: plans.variantId, set: variant });
 
-    /* eslint-disable no-console -- allow */
     console.log(`${variant.name} synced with the database...`);
 
     productVariants.push(variant);
@@ -196,7 +194,6 @@ export async function syncPlans() {
   if (allVariants) {
     for (const v of allVariants) {
       const variant = v.attributes;
-
 
       // Skip draft variants or if there's more than one variant, skip the default
       // variant. See https://docs.lemonsqueezy.com/api/variants

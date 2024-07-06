@@ -36,7 +36,6 @@ export function SetupWebhookButton({
           await setupWebhook();
           toast.success("Webhook set up successfully.");
         } catch (error) {
-          // eslint-disable-next-line no-console -- allow
           console.error(error);
           toast("Error setting up a webhook.", {
             description:

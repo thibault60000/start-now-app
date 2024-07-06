@@ -36,11 +36,10 @@ Create account on [LemonSqueezy](https://app.lemonsqueezy.com/register).
 
 ### 2. Neon Account
 
-Neon + Drizzle ORM for serverless Postgres, making it compatible with the Vercel Edge functions. 
+Neon + Drizzle ORM for serverless Postgres, making it compatible with the Vercel Edge functions.
 Create account on [Neon](https://neon.tech/).
 
 ## Getting Started
-
 
 ```bash
 pnpm install
@@ -54,11 +53,10 @@ cp .env.example .env
 
 Then, fill in the environment variables:
 
-
 #### Lemon Squeezy
 
 - Make sure you're in **Test mode**
-- Create API Key  on [Settings > API](https://app.lemonsqueezy.com/settings/api) 
+- Create API Key on [Settings > API](https://app.lemonsqueezy.com/settings/api)
 - Copy the key and paste it into `.env` file where it says `LEMONSQUEEZY_API_KEY=`.
 
 - Create a Store and copy/past `LEMONSQUEEZY_STORE_ID`, on [Settings > Stores](https://app.lemonsqueezy.com/settings/stores).

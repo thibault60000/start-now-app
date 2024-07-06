@@ -5,7 +5,6 @@
 import * as Sentry from "@sentry/nextjs";
 import * as Spotlight from "@spotlightjs/spotlight";
 
-
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
 

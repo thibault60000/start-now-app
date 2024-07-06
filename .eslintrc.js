@@ -24,7 +24,7 @@ module.exports = {
     },
   },
   rules: {
-    "no-console": 1,
+    "no-console": 0,
     "no-unused-vars": 0,
     "import/no-default-export": 0,
 
@@ -44,5 +44,6 @@ module.exports = {
         fixStyle: "inline-type-imports",
       },
     ],
+    "@typescript-eslint/restrict-template-expressions": 0,
   },
 };

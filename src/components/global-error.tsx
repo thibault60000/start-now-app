@@ -16,7 +16,7 @@ export default function GlobalError(props: {
     <html lang={props.params.locale}>
       <body>
         {/* This is the default Next.js error component but it doesn't allow omitting the statusCode property yet. */}
-        <Error statusCode={undefined as any} />
+        <Error statusCode={0} />
       </body>
     </html>
   );
