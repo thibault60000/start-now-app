@@ -270,6 +270,8 @@ export async function storeWebhookEvent(
   body: NewWebhookEvent["body"],
 ) {
   if (!process.env.POSTGRES_URL) {
+
+    console.log("ENV VAR", process.env);
     throw new Error("POSTGRES_URL is not set");
   }
 
