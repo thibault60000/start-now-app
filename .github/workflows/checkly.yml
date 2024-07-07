@@ -2,6 +2,10 @@ name: Checkly
 
 on: [deployment_status]
 
+permissions:
+  contents: read # to fetch code (actions/checkout)
+
+
 env:
   CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
   CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
@@ -10,42 +14,68 @@ env:
 
 jobs:
   test-e2e:
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-${{ matrix.platform }}-${{ matrix.node }}
+      cancel-in-progress: true
+
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [20.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+        node:
+          #- '18.12'
+          # - '20'
+          - '21'
+        platform:
+          - ubuntu-latest
+         # - windows-latest
 
-    # Only run when the deployment was successful
-    if: github.event.deployment_status.state == 'success'
+    name: '${{matrix.platform}} / Node.js ${{ matrix.node }}'
+    runs-on: ${{matrix.platform}}
 
-    name: Test E2E on Checkly
-    runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout Commit
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4.0.0
         with:
-          ref: "${{ github.event.deployment_status.deployment.ref }}"
-          fetch-depth: 0
+          version: next-9
+          standalone: true
 
-      - name: Set branch name # workaround to detect branch name in "deployment_status" actions
-        run: echo "CHECKLY_TEST_REPO_BRANCH=$(git show -s --pretty=%D HEAD | tr -s ',' '\n' | sed 's/^ //' | grep -e 'origin/' | head -1 | sed 's/\origin\///g')" >> $GITHUB_ENV
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: 'pnpm'
+      - name: Install npm@7
+        run: npm add --global npm@7
 
-      - uses: actions/setup-node@v3
+      - name: pnpm install
+        run: pnpm install
+
+      - name: Audit
+        run: pnpm audit
+
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0 # Retrieve Git history, needed to verify commits
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v2
         with:
           node-version: ${{ matrix.node-version }}
-          cache: "npm"
+          cache: 'pnpm'
 
-      - name: Restore or cache node_modules
-        id: cache-node-modules
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: node-modules-${{ hashFiles('package-lock.json') }}
+      - name: Install pnpm
+        run: npm install -g pnpm@latest
 
       - name: Install dependencies
-        if: steps.cache-node-modules.outputs.cache-hit != 'true'
-        run: npm ci
+        run: pnpm install --frozen-lockfile
+
+      # checkly start
 
       - name: Run checks # run the checks passing in the ENVIRONMENT_URL and recording a test session.
         id: run-checks
