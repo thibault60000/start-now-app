@@ -1,4 +1,12 @@
 
+https://shadcn-ui-sidebar.salimi.my/dashboard
+
+https://startup-template-sage.vercel.app/
+
+https://shadcn-landing-page-livid.vercel.app/
+
+https://shipfa.st/
+
 ## Prerequisites
 
 ### 1. Lemon Squeezy Account and Store
