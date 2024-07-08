@@ -1,4 +1,4 @@
-import { getSubscriptionURLs } from "@/app/actions";
+import { getSubscriptionURLs } from "@/lib/lemonsqueezy";
 import { type NewSubscription } from "@/db/schema";
 import { SubscriptionActionsDropdown } from "./actions-dropdown";
 

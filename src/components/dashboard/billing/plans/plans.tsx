@@ -1,5 +1,6 @@
 import { type Subscription } from "@lemonsqueezy/lemonsqueezy.js";
-import { getUserSubscriptions, syncPlans } from "@/app/actions";
+import { getUserSubscriptions } from "@/lib/lemonsqueezy";
+import { syncPlans } from "@/lib/lemonsqueezy/sync";
 import { db, plans, type NewPlan } from "@/db/schema";
 import { InfoMessage, NoPlans, Plan } from "./plan";
 

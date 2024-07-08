@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import {
   type ComponentPropsWithoutRef,
@@ -43,11 +42,21 @@ export const SidebarNavItem = forwardRef<
       >
         {icon}
         {children ? <span>{children}</span> : null}
-        <ChevronRightIcon
-          className="ml-auto opacity-60"
-          aria-hidden
-          size="16"
-        />
+
+        {/* Chevron right icon */}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
       </Link>
     </li>
   );

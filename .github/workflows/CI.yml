@@ -31,7 +31,9 @@ jobs:
 
     env:
       POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-
+      NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+      AUTH_URL: ${{ secrets.AUTH_URL }}
+      
     steps:
       - name: Checkout Commit
         uses: actions/checkout@v4

@@ -1,8 +1,9 @@
 "use client";
 
-import { Button, Loading } from "@lemonsqueezy/wedges";
 import { type ComponentProps, type ElementRef, forwardRef } from "react";
 import { useFormStatus } from "react-dom";
+import { ButtonLoading } from "./ui/loader";
+import { Button } from "./ui/button";
 
 type ButtonElement = ElementRef<typeof Button>;
 type ButtonProps = ComponentProps<typeof Button>;
@@ -10,19 +11,13 @@ type ButtonProps = ComponentProps<typeof Button>;
 export const SubmitButton = forwardRef<ButtonElement, ButtonProps>(
   (props, ref) => {
     const { pending } = useFormStatus();
-    const before = pending ? (
-      <Loading size="sm" className="dark" color="secondary" />
-    ) : (
-      props.before
-    );
 
-    return (
-      <Button
-        {...props}
-        before={before}
-        ref={ref}
-        disabled={pending || props.disabled}
-      />
+    return pending ? (
+      <ButtonLoading variant="ghost" />
+    ) : (
+      <Button {...props} ref={ref} disabled={pending || props.disabled}>
+        {props.children}
+      </Button>
     );
   },
 );

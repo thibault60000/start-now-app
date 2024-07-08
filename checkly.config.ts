@@ -1,38 +1,41 @@
 /* eslint-disable import/no-extraneous-dependencies */
+
+// Import necessary functions and constructs from "checkly" and "checkly/constructs"
 import { defineConfig } from "checkly";
 import { EmailAlertChannel, Frequency } from "checkly/constructs";
 
+// Create an instance of EmailAlertChannel for sending email alerts
 const emailChannel = new EmailAlertChannel("email-channel-1", {
-  // FIXME: add your own email address, Checkly will send you an email notification if a check fails
-  address: "thibault.jeanpierre.dev@gmail.com",
-  sendDegraded: true,
+  address: `${process.env.CHECKLY_EMAIL_ADDRESS}`, // Email address from environment variable
+  sendDegraded: true, // Flag to send alerts for degraded checks
 });
 
+// Define the Checkly configuration using defineConfig function
 export const config = defineConfig({
-  projectName: "Next.js Boilerplate",
-  logicalId: "nextjs-boilerplate",
-  repoUrl: "https://github.com/ixartz/Next-js-Boilerplate",
+  projectName: "Next.js Boilerplate", // Name of the Checkly project
+  logicalId: "nextjs-boilerplate", // Logical ID for the Checkly configuration
+  repoUrl: "https://github.com/ixartz/Next-js-Boilerplate", // GitHub repository URL
   checks: {
-    locations: ["us-east-1", "eu-west-1"],
-    tags: ["website"],
-    runtimeId: "2023.09",
+    locations: ["us-east-1", "eu-west-1"], // Check locations
+    tags: ["website"], // Tags associated with the checks
+    runtimeId: "2023.09", // Runtime ID/version
     environmentVariables: [
       {
         key: "PRODUCTION_URL",
-        // FIXME: Add your own production URL
-        value: "https://google.com",
+        value: `${process.env.NEXT_PUBLIC_APP_URL}`, // Production URL from environment variable
       },
     ],
     browserChecks: {
-      frequency: Frequency.EVERY_24H,
-      testMatch: "**/tests/e2e/**/*.check.spec.ts",
-      alertChannels: [emailChannel],
+      frequency: Frequency.EVERY_24H, // Frequency of browser checks
+      testMatch: "**/tests/e2e/**/*.check.spec.ts", // Glob pattern for test files
+      alertChannels: [emailChannel], // Alert channels for browser checks
     },
   },
   cli: {
-    runLocation: "eu-west-1",
-    reporters: ["list"],
+    runLocation: "eu-west-1", // CLI run location
+    reporters: ["list"], // CLI reporters
   },
 });
 
+// Export the configuration object as default
 export default config;
