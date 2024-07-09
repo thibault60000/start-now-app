@@ -38,8 +38,14 @@ export async function getCheckoutURL(variantId: number, embed = false) {
     throw new Error("User is not authenticated.");
   }
 
+  if (!process.env.LEMONSQUEEZY_STORE_ID) {
+    throw new Error(
+      "Missing required LEMONSQUEEZY_STORE_ID env variable. Please, set it in your .env file.",
+    );
+  }
+
   const checkout = await createCheckout(
-    process.env.LEMONSQUEEZY_STORE_ID!,
+    process.env.LEMONSQUEEZY_STORE_ID,
     variantId,
     {
       checkoutOptions: {
@@ -57,7 +63,7 @@ export async function getCheckoutURL(variantId: number, embed = false) {
         enabledVariants: [variantId],
         redirectUrl: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard/billing/`,
         receiptButtonText: "Go to Dashboard",
-        receiptThankYouNote: "Thank you for signing up to Take Seat Onboard!",
+        receiptThankYouNote: "Thank you for signing up to Start Now!",
       },
     },
   );
@@ -122,10 +128,19 @@ export async function setupWebhook() {
   // Do not set a webhook on Lemon Squeezy if it already exists.
   let webhook = await hasWebhook();
 
+  if (
+    !process.env.LEMONSQUEEZY_STORE_ID ||
+    !process.env.LEMONSQUEEZY_WEBHOOK_SECRET
+  ) {
+    throw new Error(
+      "Missing required LEMONSQUEEZY_STORE_ID and/or LEMONSQUEEZY_WEBHOOK_SECRET env variable. Please, set them in your .env file.",
+    );
+  }
+
   // If the webhook does not exist, create it.
   if (!webhook) {
-    const newWebhook = await createWebhook(process.env.LEMONSQUEEZY_STORE_ID!, {
-      secret: process.env.LEMONSQUEEZY_WEBHOOK_SECRET!,
+    const newWebhook = await createWebhook(process.env.LEMONSQUEEZY_STORE_ID, {
+      secret: process.env.LEMONSQUEEZY_WEBHOOK_SECRET,
       url: webhookUrl,
       testMode: true, // will create a webhook in Test mode only!
       events: [

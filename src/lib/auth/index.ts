@@ -1,10 +1,14 @@
 "use server";
 
-import { signOut } from "../../auth";
+import { signIn, signOut } from "../../auth";
 
 /**
  * This action will log out the current user.
  */
 export async function logout() {
   await signOut();
+}
+
+export async function loginGithub() {
+  await signIn("github");
 }

@@ -10,10 +10,10 @@ test.describe("Navigation", () => {
       // Navigate to the homepage
       await page.goto("/");
 
-      // Assert that the heading "Sign in on Take Seat Onboard" is visible on the page
+      // Assert that the heading "Sign in on Start Now" is visible on the page
       await expect(
         page.getByRole("heading", {
-          name: "Sign in on Take Seat Onboard",
+          name: "Sign in on Start Now",
         }),
       ).toBeVisible();
 

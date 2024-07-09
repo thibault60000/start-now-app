@@ -1,6 +1,10 @@
 "use client";
-
+import * as React from "react";
 import NextLink from "next/link";
+import { usePathname } from "next/navigation";
+import { Rocket } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -10,9 +14,14 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { usePathname } from "next/navigation";
 
-const Link = ({ href, ...props }) => {
+const Link = ({
+  href,
+  ...props
+}: {
+  href: string;
+  children: React.ReactNode;
+}) => {
   const pathname = usePathname();
   const isActive = href === pathname;
 
@@ -23,51 +32,61 @@ const Link = ({ href, ...props }) => {
   );
 };
 
-import * as React from "react";
-
-import { cn } from "@/lib/utils";
-
-const components: { title: string; href: string; description: string }[] = [
+const saveTime: {
+  title: string;
+  href: string;
+  description: string;
+  hours: number;
+}[] = [
   {
-    title: "Alert Dialog",
-    href: "/docs/primitives/alert-dialog",
+    title: "Landing Page",
+    href: "#landing-page",
+    hours: 2,
     description:
-      "A modal dialog that interrupts the user with important content and expects a response.",
+      "Component for a landing page with a hero section, features, testimonials, and a call to action.",
   },
   {
-    title: "Hover Card",
-    href: "/docs/primitives/hover-card",
+    title: "UI Kit",
+    href: "#ui-kit",
+    hours: 3,
     description:
-      "For sighted users to preview content available behind a link.",
+      "Installation of Shadcn.ui and Magic.ui as well as Tailwind CSS and Radix UI.",
   },
   {
-    title: "Progress",
-    href: "/docs/primitives/progress",
+    title: "Authentication",
+    href: "#authentication",
+    hours: 4,
     description:
-      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+      "Connecting Auth.JS to the database and integrating it into the + Providers",
   },
   {
-    title: "Scroll-area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
+    title: "Payment",
+    href: "#payment",
+    hours: 4,
+    description:
+      "Integrating Lemon Squeezy into the application for payments and subscriptions with",
   },
   {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
+    title: "ORM and Database",
+    href: "#database",
+    hours: 4,
     description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+      "Setting up Drizzle ORM with the database schema and connecting it to the application + Create schema and migrations",
   },
   {
-    title: "Tooltip",
-    href: "/docs/primitives/tooltip",
+    title: "CI/CD",
+    href: "#ci-cd",
+    hours: 5,
     description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+      "Setting up GitHub Actions for continuous integration and deployment to Vercel with environment variables and tests",
   },
 ];
 
 export function Navbar() {
   return (
     <NavigationMenu>
+
+      {/* Getting Started */}
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
@@ -76,49 +95,62 @@ export function Navbar() {
               <li className="row-span-3">
                 <NavigationMenuLink asChild>
                   <a
-                    className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
+                    className="flex size-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
                     href="/"
                   >
                     <div className="mb-2 mt-4 text-lg font-medium">
-                      shadcn/ui
+                      <Rocket /> Start Now
                     </div>
                     <p className="text-sm leading-tight text-muted-foreground">
-                      Beautifully designed components built with Radix UI and
-                      Tailwind CSS.
+                      Buy the template and start building your app today.
                     </p>
                   </a>
                 </NavigationMenuLink>
               </li>
-              <ListItem href="/docs" title="Introduction">
-                Re-usable components built using Radix UI and Tailwind CSS.
+              <ListItem href="#download" title="Download">
+                Download the template with one click
               </ListItem>
-              <ListItem href="/docs/installation" title="Installation">
-                How to install dependencies and structure your app.
+              <ListItem href="#documentation" title="Installation">
+                Follow documentation step by step
               </ListItem>
-              <ListItem href="/docs/primitives/typography" title="Typography">
-                Styles for headings, paragraphs, lists...etc
+              <ListItem href="#deploy" title="Deploy">
+                Deploy the app on Vercel for example
               </ListItem>
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
+
+        {/* Saved time */}
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Saved time</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-              {components.map((component) => (
+              {saveTime.map((st, index) => (
                 <ListItem
-                  key={component.title}
-                  title={component.title}
-                  href={component.href}
+                  key={index}
+                  title={st.title}
+                  hours={st.hours}
+                  href={st.href}
                 >
-                  {component.description}
+                  {st.description}
                 </ListItem>
               ))}
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
+
+        {/* Pricing */}
         <NavigationMenuItem>
-          <Link href="/docs" legacyBehavior passHref>
+          <Link href="#pricing">
+            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+              Pricing
+            </NavigationMenuLink>
+          </Link>
+        </NavigationMenuItem>
+
+        {/* Documentation */}
+        <NavigationMenuItem>
+          <Link href="#documentation">
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Documentation
             </NavigationMenuLink>
@@ -129,28 +161,37 @@ export function Navbar() {
   );
 }
 
-const ListItem = React.forwardRef<
-  React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a">
->(({ className, title, children, ...props }, ref) => {
-  return (
-    <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className,
-          )}
-          {...props}
-        >
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
-        </a>
-      </NavigationMenuLink>
-    </li>
-  );
-});
+type ListItemProps = React.ComponentPropsWithoutRef<"a"> & {
+  title: string;
+  hours?: number;
+};
+
+const ListItem = React.forwardRef<React.ElementRef<"a">, ListItemProps>(
+  ({ className, title, hours, children, ...props }, ref) => {
+    return (
+      <li>
+        <NavigationMenuLink asChild>
+          <a
+            ref={ref}
+            className={cn(
+              "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+              className,
+            )}
+            {...props}
+          >
+            <div className="text-sm font-medium leading-none">{title}</div>
+            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+              {children}
+            </p>
+            {hours && (
+              <Badge>
+                + {hours} {hours > 1 ? "hours" : "hour"}
+              </Badge>
+            )}
+          </a>
+        </NavigationMenuLink>
+      </li>
+    );
+  },
+);
 ListItem.displayName = "ListItem";

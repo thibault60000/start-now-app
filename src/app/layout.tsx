@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { Noto_Sans as FontSans, Orbitron as FontOrbitron } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Take Seat Onboard App Template",
+  title: "Start Now - NextJS Boilerplate",
 };
 
 const fontSans = FontSans({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+const orbitronFont = FontOrbitron({
+  subsets: ["latin"],
+  variable: "--font-heading",
 });
 
 export default function RootLayout({
@@ -27,6 +31,7 @@ export default function RootLayout({
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
           fontSans.variable,
+          orbitronFont.variable
         )}
       >
         {children}

@@ -1,4 +1,4 @@
-# Take Seat Onboard
+# Start Now
 
 - ⚡ NextJS 14
 - 🔥 Type checking Typescript
