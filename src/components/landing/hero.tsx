@@ -49,7 +49,7 @@ export function Hero() {
         {/* NewsLetter */}
         <Button
           variant="outline"
-          className="z-10 flex items-center gap-2 rounded-full p-7 text-base font-medium leading-none tracking-tight"
+          className="z-10 flex items-center gap-2 rounded-full p-7 text-base font-semibold leading-none tracking-tight"
         >
           <Mail className="size-4" />
           Stay Informed

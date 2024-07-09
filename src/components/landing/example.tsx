@@ -1,3 +1,5 @@
+"use client";
+
 import ShineBorder from "../magicui/shine-border";
 
 export const Example = () => {

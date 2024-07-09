@@ -40,7 +40,7 @@ export function SubscriptionActionsDropdown({
   return (
     <>
       {loading && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-md bg-surface-50/50">
+        <div className="bg-surface-50/50 absolute inset-0 z-10 flex items-center justify-center rounded-md">
           <ButtonLoading />
         </div>
       )}
@@ -49,20 +49,20 @@ export function SubscriptionActionsDropdown({
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            className="h-full w-full data-[state=open]:bg-surface-50"
+            className="data-[state=open]:bg-surface-50 h-full w-full"
           >
             {/* More vertical button  */}
             <svg
-              className="h-full w-full"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              strokeWidth="2"
               stroke-linecap="round"
               stroke-linejoin="round"
+              className="lucide lucide-move-vertical"
             >
               <polyline points="8 18 12 22 16 18" />
               <polyline points="8 6 12 2 16 6" />

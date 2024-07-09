@@ -1,4 +1,5 @@
 "use client";
+
 import * as React from "react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
@@ -85,7 +86,6 @@ const saveTime: {
 export function Navbar() {
   return (
     <NavigationMenu>
-
       {/* Getting Started */}
       <NavigationMenuList>
         <NavigationMenuItem>
@@ -98,12 +98,12 @@ export function Navbar() {
                     className="flex size-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
                     href="/"
                   >
-                    <div className="mb-2 mt-4 text-lg font-medium">
+                    <span className="mb-2 mt-4 text-lg font-medium">
                       <Rocket /> Start Now
-                    </div>
-                    <p className="text-sm leading-tight text-muted-foreground">
+                    </span>
+                    <span className="text-sm leading-tight text-muted-foreground">
                       Buy the template and start building your app today.
-                    </p>
+                    </span>
                   </a>
                 </NavigationMenuLink>
               </li>
@@ -141,20 +141,12 @@ export function Navbar() {
 
         {/* Pricing */}
         <NavigationMenuItem>
-          <Link href="#pricing">
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Pricing
-            </NavigationMenuLink>
-          </Link>
+          <Link href="#pricing">Pricing</Link>
         </NavigationMenuItem>
 
         {/* Documentation */}
         <NavigationMenuItem>
-          <Link href="#documentation">
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              Documentation
-            </NavigationMenuLink>
-          </Link>
+          <Link href="#documentation">Documentation</Link>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
@@ -179,10 +171,10 @@ const ListItem = React.forwardRef<React.ElementRef<"a">, ListItemProps>(
             )}
             {...props}
           >
-            <div className="text-sm font-medium leading-none">{title}</div>
-            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            <span className="text-sm font-medium leading-none">{title}</span>
+            <span className="line-clamp-2 text-sm leading-snug text-muted-foreground">
               {children}
-            </p>
+            </span>
             {hours && (
               <Badge>
                 + {hours} {hours > 1 ? "hours" : "hour"}

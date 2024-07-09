@@ -12,3 +12,11 @@ export async function logout() {
 export async function loginGithub() {
   await signIn("github");
 }
+
+export async function loginGoogle() {
+  await signIn("google");
+}
+
+export async function loginFacebook() {
+  await signIn("facebook");
+}

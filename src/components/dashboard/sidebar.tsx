@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { auth } from "@/auth";
 import { SidebarNav } from "./sidebar-nav";
@@ -7,7 +9,7 @@ export async function Sidebar() {
   const session = await auth();
 
   return (
-    <aside className="m-5 mr-0 flex flex-col gap-6 rounded-2xl bg-surface-100/70 px-3 pb-3 pt-5">
+    <aside className="bg-surface-100/70 m-5 mr-0 flex flex-col gap-6 rounded-2xl px-3 pb-3 pt-5">
       <div className="ml-4 flex size-10 items-center text-primary">
         <Link href="/dashboard">
           {/* Citrus icon */}
@@ -18,7 +20,7 @@ export async function Sidebar() {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            strokeWidth="2"
             stroke-linecap="round"
             stroke-linejoin="round"
           >
@@ -41,7 +43,7 @@ export async function Sidebar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              strokeWidth="2"
               stroke-linecap="round"
               stroke-linejoin="round"
             >
@@ -65,7 +67,7 @@ export async function Sidebar() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
+                strokeWidth="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >

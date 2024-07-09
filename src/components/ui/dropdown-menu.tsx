@@ -41,7 +41,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="2"
+      strokeWidth="2"
       stroke-linecap="round"
       stroke-linejoin="round"
     >
@@ -127,7 +127,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
+          strokeWidth="2"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
@@ -163,7 +163,7 @@ const DropdownMenuRadioItem = React.forwardRef<
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
+          strokeWidth="2"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
