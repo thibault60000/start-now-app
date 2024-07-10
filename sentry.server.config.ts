@@ -5,7 +5,7 @@
 import * as Sentry from "@sentry/nextjs";
 
 Sentry.init({
-  dsn: "https://d88fc684be7b0d1eda4873fa4c72a6c8@o4507556373921792.ingest.de.sentry.io/4507556382048336",
+  dsn: process.env.SENTRY_DSN,
 
   // Adjust this value in production, or use tracesSampler for greater control
   tracesSampleRate: 1,
@@ -14,5 +14,5 @@ Sentry.init({
   debug: false,
 
   // Uncomment the line below to enable Spotlight (https://spotlightjs.com)
-  spotlight: process.env.NODE_ENV === 'development'
+  spotlight: process.env.NODE_ENV === "development",
 });

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion -- checked in configureLemonSqueezy() */
 "use server";
 
 import crypto from "node:crypto";
@@ -7,13 +6,9 @@ import {
   createCheckout,
   createWebhook,
   getPrice,
-  getProduct,
   getSubscription,
-  listPrices,
-  listProducts,
   listWebhooks,
   updateSubscription,
-  type Variant,
 } from "@lemonsqueezy/lemonsqueezy.js";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -23,21 +18,13 @@ import {
   plans,
   subscriptions,
   webhookEvents,
-  type NewPlan,
   type NewSubscription,
   type NewWebhookEvent,
 } from "@/db/schema";
 import { configureLemonSqueezy } from "@/config/lemonsqueezy";
 import { webhookHasData, webhookHasMeta } from "@/lib/typeguards";
 import { takeUniqueOrThrow } from "@/lib/utils";
-import { auth, signOut } from "../auth";
-
-/**
- * This action will log out the current user.
- */
-export async function logout() {
-  await signOut();
-}
+import { auth } from "../../auth";
 
 /**
  * This action will create a checkout on Lemon Squeezy.
@@ -51,8 +38,14 @@ export async function getCheckoutURL(variantId: number, embed = false) {
     throw new Error("User is not authenticated.");
   }
 
+  if (!process.env.LEMONSQUEEZY_STORE_ID) {
+    throw new Error(
+      "Missing required LEMONSQUEEZY_STORE_ID env variable. Please, set it in your .env file.",
+    );
+  }
+
   const checkout = await createCheckout(
-    process.env.LEMONSQUEEZY_STORE_ID!,
+    process.env.LEMONSQUEEZY_STORE_ID,
     variantId,
     {
       checkoutOptions: {
@@ -70,7 +63,7 @@ export async function getCheckoutURL(variantId: number, embed = false) {
         enabledVariants: [variantId],
         redirectUrl: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard/billing/`,
         receiptButtonText: "Go to Dashboard",
-        receiptThankYouNote: "Thank you for signing up to Lemon Stand!",
+        receiptThankYouNote: "Thank you for signing up to Start Now!",
       },
     },
   );
@@ -135,10 +128,19 @@ export async function setupWebhook() {
   // Do not set a webhook on Lemon Squeezy if it already exists.
   let webhook = await hasWebhook();
 
+  if (
+    !process.env.LEMONSQUEEZY_STORE_ID ||
+    !process.env.LEMONSQUEEZY_WEBHOOK_SECRET
+  ) {
+    throw new Error(
+      "Missing required LEMONSQUEEZY_STORE_ID and/or LEMONSQUEEZY_WEBHOOK_SECRET env variable. Please, set them in your .env file.",
+    );
+  }
+
   // If the webhook does not exist, create it.
   if (!webhook) {
-    const newWebhook = await createWebhook(process.env.LEMONSQUEEZY_STORE_ID!, {
-      secret: process.env.LEMONSQUEEZY_WEBHOOK_SECRET!,
+    const newWebhook = await createWebhook(process.env.LEMONSQUEEZY_STORE_ID, {
+      secret: process.env.LEMONSQUEEZY_WEBHOOK_SECRET,
       url: webhookUrl,
       testMode: true, // will create a webhook in Test mode only!
       events: [
@@ -151,113 +153,7 @@ export async function setupWebhook() {
     webhook = newWebhook.data?.data;
   }
 
-
   console.log(`Webhook ${webhook?.id} created on Lemon Squeezy.`);
-}
-
-/**
- * This action will sync the product variants from Lemon Squeezy with the
- * Plans database model. It will only sync the 'subscription' variants.
- */
-export async function syncPlans() {
-  configureLemonSqueezy();
-
-  // Fetch all the variants from the database.
-  const productVariants: NewPlan[] = await db.select().from(plans);
-
-  // Helper function to add a variant to the productVariants array and sync it with the database.
-  async function _addVariant(variant: NewPlan) {
-
-    console.log(`Syncing variant ${variant.name} with the database...`);
-
-    // Sync the variant with the plan in the database.
-    await db
-      .insert(plans)
-      .values(variant)
-      .onConflictDoUpdate({ target: plans.variantId, set: variant });
-
-    console.log(`${variant.name} synced with the database...`);
-
-    productVariants.push(variant);
-  }
-
-  // Fetch products from the Lemon Squeezy store.
-  const products = await listProducts({
-    filter: { storeId: process.env.LEMONSQUEEZY_STORE_ID },
-    include: ["variants"],
-  });
-
-  // Loop through all the variants.
-  const allVariants = products.data?.included as Variant["data"][] | undefined;
-
-  // for...of supports asynchronous operations, unlike forEach.
-  if (allVariants) {
-    for (const v of allVariants) {
-      const variant = v.attributes;
-
-      // Skip draft variants or if there's more than one variant, skip the default
-      // variant. See https://docs.lemonsqueezy.com/api/variants
-      if (
-        variant.status === "draft" ||
-        (allVariants.length !== 1 && variant.status === "pending")
-      ) {
-        // `return` exits the function entirely, not just the current iteration.
-        continue;
-      }
-
-      // Fetch the Product name.
-      const productName =
-        (await getProduct(variant.product_id)).data?.data.attributes.name ?? "";
-
-      // Fetch the Price object.
-      const variantPriceObject = await listPrices({
-        filter: {
-          variantId: v.id,
-        },
-      });
-
-      const currentPriceObj = variantPriceObject.data?.data.at(0);
-      const isUsageBased =
-        currentPriceObj?.attributes.usage_aggregation !== null;
-      const interval = currentPriceObj?.attributes.renewal_interval_unit;
-      const intervalCount =
-        currentPriceObj?.attributes.renewal_interval_quantity;
-      const trialInterval = currentPriceObj?.attributes.trial_interval_unit;
-      const trialIntervalCount =
-        currentPriceObj?.attributes.trial_interval_quantity;
-
-      const price = isUsageBased
-        ? currentPriceObj?.attributes.unit_price_decimal
-        : currentPriceObj.attributes.unit_price;
-
-      const priceString = price !== null ? price?.toString() ?? "" : "";
-
-      const isSubscription =
-        currentPriceObj?.attributes.category === "subscription";
-
-      // If not a subscription, skip it.
-      if (!isSubscription) {
-        continue;
-      }
-
-      await _addVariant({
-        name: variant.name,
-        description: variant.description,
-        price: priceString,
-        interval,
-        intervalCount,
-        isUsageBased,
-        productId: variant.product_id,
-        productName,
-        variantId: parseInt(v.id) as unknown as number,
-        trialInterval,
-        trialIntervalCount,
-        sort: variant.sort,
-      });
-    }
-  }
-
-  return productVariants;
 }
 
 /**
@@ -270,7 +166,6 @@ export async function storeWebhookEvent(
   body: NewWebhookEvent["body"],
 ) {
   if (!process.env.POSTGRES_URL) {
-
     console.log("ENV VAR", process.env);
     throw new Error("POSTGRES_URL is not set");
   }

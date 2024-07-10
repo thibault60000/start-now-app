@@ -1,11 +1,23 @@
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import type { Metadata } from "next";
+import {
+  Noto_Sans as FontSans,
+  Orbitron as FontOrbitron,
+} from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Lemon Squeezy Next.js Billing App Template",
+  title: "Start Now",
 };
+
+const fontSans = FontSans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+const orbitronFont = FontOrbitron({
+  subsets: ["latin"],
+  variable: "--font-heading",
+});
 
 export default function RootLayout({
   children,
@@ -15,7 +27,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full touch-manipulation">
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} min-h-full font-sans`}
+        suppressHydrationWarning
+        className={cn(
+          "min-h-screen bg-background font-sans antialiased",
+          fontSans.variable,
+          orbitronFont.variable,
+        )}
       >
         {children}
       </body>

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getUserSubscriptions } from "@/app/actions";
+import { getUserSubscriptions } from "@/lib/lemonsqueezy";
 import { db, plans, type NewPlan } from "@/db/schema";
 import { InfoMessage, NoPlans, Plan } from "./plan";
 

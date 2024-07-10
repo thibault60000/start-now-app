@@ -1,7 +1,7 @@
 import { type SubscriptionStatusType } from "@/types/types";
 import { cn, isValidSubscription } from "@/lib/utils";
 import { db, plans, type NewSubscription } from "@/db/schema";
-import { getUserSubscriptions } from "@/app/actions";
+import { getUserSubscriptions } from "@/lib/lemonsqueezy";
 import { Section } from "../../section";
 import { ChangePlan } from "../plans/change-plan-button";
 import { SubscriptionActions } from "./actions";
@@ -55,7 +55,7 @@ export async function Subscriptions() {
                 <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1">
                   <h2
                     className={cn(
-                      "text-lg text-surface-900",
+                      "text-surface-900 text-lg",
                       !isValidSubscription(status) && "text-inherit",
                     )}
                   >

@@ -1,7 +1,6 @@
 import { DashboardContent } from "@/components/dashboard/content";
-import { PageTitleAction } from "@/components/dashboard/page-title-action";
 import { SetupWebhookButton } from "@/components/dashboard/setup-webhook-button";
-import { hasWebhook } from "../actions";
+import { hasWebhook } from "@/lib/lemonsqueezy";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +8,7 @@ export default async function Page() {
   const hasWh = Boolean(await hasWebhook());
 
   return (
-    <DashboardContent title="Dashboard" action={<PageTitleAction />}>
+    <DashboardContent title="Dashboard">
       <p>
         This page is protected by the <code>auth</code> middleware. Navigate to
         the Billing page to get started.

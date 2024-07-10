@@ -1,5 +1,6 @@
 import { type Subscription } from "@lemonsqueezy/lemonsqueezy.js";
-import { getUserSubscriptions, syncPlans } from "@/app/actions";
+import { getUserSubscriptions } from "@/lib/lemonsqueezy";
+import { syncPlans } from "@/lib/lemonsqueezy/sync";
 import { db, plans, type NewPlan } from "@/db/schema";
 import { InfoMessage, NoPlans, Plan } from "./plan";
 
@@ -54,7 +55,7 @@ export async function Plans({
 
   return (
     <div>
-      <h2 className='flex items-center after:ml-5 after:h-px after:grow after:bg-surface-100 after:content-[""]'>
+      <h2 className='after:bg-surface-100 flex items-center after:ml-5 after:h-px after:grow after:content-[""]'>
         Plans
       </h2>
 

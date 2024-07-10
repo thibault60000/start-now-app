@@ -1,4 +1,4 @@
-import { Badge, type BadgeProps } from "@lemonsqueezy/wedges";
+import { Badge, type BadgeProps } from "@/components/ui/badge";
 import { type SubscriptionStatusType } from "@/types/types";
 
 export function SubscriptionStatus({
@@ -32,7 +32,6 @@ export function SubscriptionStatus({
 
       <Badge
         className="rounded-sm px-1 py-0 text-sm"
-        size="sm"
         color={statusColor[_status]}
       >
         {_statusFormatted}

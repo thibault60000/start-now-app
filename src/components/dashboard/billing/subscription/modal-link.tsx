@@ -1,7 +1,7 @@
 "use client";
 
-import { DropdownMenu } from "@lemonsqueezy/wedges";
 import { type ReactNode, useEffect } from "react";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 export function LemonSqueezyModalLink({
   href,
@@ -15,7 +15,7 @@ export function LemonSqueezyModalLink({
   }, []);
 
   return (
-    <DropdownMenu.Item
+    <DropdownMenuItem
       onClick={() => {
         if (href) {
           window.LemonSqueezy.Url.Open(href);
@@ -27,6 +27,6 @@ export function LemonSqueezyModalLink({
       }}
     >
       {children}
-    </DropdownMenu.Item>
+    </DropdownMenuItem>
   );
 }

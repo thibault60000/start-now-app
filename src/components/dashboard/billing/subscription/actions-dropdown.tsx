@@ -1,7 +1,5 @@
 "use client";
 
-import { Button, DropdownMenu, Loading } from "@lemonsqueezy/wedges";
-import { MoreVerticalIcon } from "lucide-react";
 import { useState } from "react";
 import { type NewSubscription } from "@/db/schema";
 import {
@@ -9,7 +7,17 @@ import {
   pauseUserSubscription,
   unpauseUserSubscription,
   type getSubscriptionURLs,
-} from "@/app/actions";
+} from "@/lib/lemonsqueezy";
+import { ButtonLoading } from "@/components/ui/loader";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 import { LemonSqueezyModalLink } from "./modal-link";
 
 export function SubscriptionActionsDropdown({
@@ -32,25 +40,41 @@ export function SubscriptionActionsDropdown({
   return (
     <>
       {loading && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-md bg-surface-50/50">
-          <Loading size="sm" />
+        <div className="bg-surface-50/50 absolute inset-0 z-10 flex items-center justify-center rounded-md">
+          <ButtonLoading />
         </div>
       )}
 
       <DropdownMenu>
-        <DropdownMenu.Trigger asChild>
+        <DropdownMenuTrigger asChild>
           <Button
-            size="sm"
-            variant="transparent"
-            className="size-8 data-[state=open]:bg-surface-50"
-            before={<MoreVerticalIcon className="size-4" />}
-          />
-        </DropdownMenu.Trigger>
+            variant="outline"
+            className="data-[state=open]:bg-surface-50 size-full"
+          >
+            {/* More vertical button  */}
+            <svg
+              className="size-full"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="8 18 12 22 16 18" />
+              <polyline points="8 6 12 2 16 6" />
+              <line x1="12" x2="12" y1="2" y2="22" />
+            </svg>
+          </Button>
+        </DropdownMenuTrigger>
 
-        <DropdownMenu.Content side="bottom" className="z-10" align="end">
-          <DropdownMenu.Group>
+        <DropdownMenuContent side="bottom" className="z-10" align="end">
+          <DropdownMenuGroup>
             {!subscription.isPaused && (
-              <DropdownMenu.Item
+              <DropdownMenuItem
                 onClick={async () => {
                   setLoading(true);
                   await pauseUserSubscription(subscription.lemonSqueezyId).then(
@@ -61,11 +85,11 @@ export function SubscriptionActionsDropdown({
                 }}
               >
                 Pause payments
-              </DropdownMenu.Item>
+              </DropdownMenuItem>
             )}
 
             {subscription.isPaused && (
-              <DropdownMenu.Item
+              <DropdownMenuItem
                 onClick={async () => {
                   setLoading(true);
                   await unpauseUserSubscription(
@@ -76,22 +100,22 @@ export function SubscriptionActionsDropdown({
                 }}
               >
                 Unpause payments
-              </DropdownMenu.Item>
+              </DropdownMenuItem>
             )}
 
-            <DropdownMenu.Item asChild>
+            <DropdownMenuItem asChild>
               <a href={urls?.customer_portal}>Customer portal ↗</a>
-            </DropdownMenu.Item>
+            </DropdownMenuItem>
 
             <LemonSqueezyModalLink href={urls?.update_payment_method}>
               Update payment method
             </LemonSqueezyModalLink>
-          </DropdownMenu.Group>
+          </DropdownMenuGroup>
 
-          <DropdownMenu.Separator />
+          <DropdownMenuSeparator />
 
-          <DropdownMenu.Group>
-            <DropdownMenu.Item
+          <DropdownMenuGroup>
+            <DropdownMenuItem
               onClick={async () => {
                 if (
                   // eslint-disable-next-line no-alert -- allow
@@ -105,12 +129,11 @@ export function SubscriptionActionsDropdown({
                   });
                 }
               }}
-              destructive
             >
               Cancel subscription
-            </DropdownMenu.Item>
-          </DropdownMenu.Group>
-        </DropdownMenu.Content>
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
       </DropdownMenu>
     </>
   );

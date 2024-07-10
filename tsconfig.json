@@ -1,29 +1,30 @@
+// TypeScript configuration for a Next.js project
 {
   "compilerOptions": {
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "preserve",
-    "forceConsistentCasingInFileNames": true,
-    "noFallthroughCasesInSwitch": true,
-    "incremental": true,
-    "types": ["@types/accepts"],
+    "lib": ["dom", "dom.iterable", "esnext"], // Includes type definitions for DOM APIs, DOM iteration, and ESNext features
+    "allowJs": true, // Allows JavaScript files to be compiled alongside TypeScript files
+    "skipLibCheck": true, // Disables type checking of declaration files to improve compilation speed
+    "strict": true, // Enables all strict type-checking options
+    "noEmit": true, // Prevents TypeScript from generating JavaScript files
+    "esModuleInterop": true, // Ensures compatibility with ES modules
+    "module": "esnext", // Uses ESNext module syntax
+    "moduleResolution": "bundler", // Uses bundler-specific module resolution
+    "resolveJsonModule": true, // Allows importing JSON modules
+    "isolatedModules": true, // Ensures each file is treated as a separate module
+    "jsx": "preserve", // Preserves JSX syntax for further processing by another transformer (like Babel)
+    "forceConsistentCasingInFileNames": true, // Enforces consistent casing in file names
+    "noFallthroughCasesInSwitch": true, // Prevents fallthrough cases in switch statements
+    "incremental": true, // Enables incremental compilation for faster builds
+    "types": ["@types/accepts"], // Specifies additional type definitions to include
     "plugins": [
       {
-        "name": "next"
+        "name": "next" // Uses the Next.js TypeScript plugin for additional features and checks
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"] // Creates an alias for the src directory for simpler imports
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"], // Specifies files
   "exclude": ["node_modules"]
 }

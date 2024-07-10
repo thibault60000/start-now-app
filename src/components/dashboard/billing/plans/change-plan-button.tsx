@@ -1,5 +1,5 @@
-import { Button } from "@lemonsqueezy/wedges";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export function ChangePlan({ planId }: { planId: number }) {
   return (

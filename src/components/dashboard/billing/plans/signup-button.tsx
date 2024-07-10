@@ -1,7 +1,5 @@
 "use client";
 
-import { Button, Loading } from "@lemonsqueezy/wedges";
-import { CheckIcon, PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   forwardRef,
@@ -12,7 +10,9 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { type NewPlan } from "@/db/schema";
-import { changePlan, getCheckoutURL } from "@/app/actions";
+import { changePlan, getCheckoutURL } from "@/lib/lemonsqueezy";
+import { ButtonLoading } from "@/components/ui/loader";
+import { Button } from "@/components/ui/button";
 
 type ButtonElement = ElementRef<typeof Button>;
 type ButtonProps = ComponentProps<typeof Button> & {
@@ -52,17 +52,43 @@ export const SignupButton = forwardRef<ButtonElement, ButtonProps>(
 
     // eslint-disable-next-line no-nested-ternary -- disabled
     const before = loading ? (
-      <Loading size="sm" className="size-4 dark" color="secondary" />
-    ) : props.before ?? isCurrent ? (
-      <CheckIcon className="size-4" />
+      <ButtonLoading variant="secondary" />
+    ) : isCurrent ? (
+      // Check Icon
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
     ) : (
-      <PlusIcon className="size-4" />
+      // Plus Icon
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </svg>
     );
 
     return (
       <Button
         ref={ref}
-        before={before}
         disabled={loading || isCurrent || props.disabled}
         onClick={async () => {
           // If changing plans, call server action.
@@ -103,7 +129,7 @@ export const SignupButton = forwardRef<ButtonElement, ButtonProps>(
         }}
         {...otherProps}
       >
-        {label}
+        {before} {label}
       </Button>
     );
   },
