@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 export const FacebookIcon = forwardRef<
   SVGSVGElement,
   React.SVGProps<SVGSVGElement>
->((props, ref) => {
+>(() => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

@@ -4,10 +4,10 @@ import { forwardRef } from "react";
 export const GoogleIcon = forwardRef<
   SVGSVGElement,
   React.SVGProps<SVGSVGElement>
->((props, ref) => {
+>(() => {
   return (
     <svg
-      className="mr-2 h-6 w-6"
+      className="mr-2 size-6"
       xmlns="http://www.w3.org/2000/svg"
       width="800px"
       height="800px"

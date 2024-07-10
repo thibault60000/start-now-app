@@ -12,10 +12,10 @@ export const SubmitButton = forwardRef<ButtonElement, ButtonProps>(
   (props, ref) => {
     const { pending } = useFormStatus();
 
-    return pending ? (
+    return pending || props.disabled ? (
       <ButtonLoading variant="ghost" />
     ) : (
-      <Button {...props} ref={ref} disabled={pending || props.disabled}>
+      <Button {...props} ref={ref} disabled>
         {props.children}
       </Button>
     );

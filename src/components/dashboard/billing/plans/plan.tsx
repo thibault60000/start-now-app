@@ -1,8 +1,8 @@
 import { type NewPlan } from "@/db/schema";
 import { cn, formatPrice } from "@/lib/utils";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Section } from "../../section";
 import { SignupButton } from "./signup-button";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export function Plan({
   plan,

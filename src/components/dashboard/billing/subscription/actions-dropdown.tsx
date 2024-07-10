@@ -8,7 +8,6 @@ import {
   unpauseUserSubscription,
   type getSubscriptionURLs,
 } from "@/lib/lemonsqueezy";
-import { LemonSqueezyModalLink } from "./modal-link";
 import { ButtonLoading } from "@/components/ui/loader";
 import {
   DropdownMenu,
@@ -19,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { LemonSqueezyModalLink } from "./modal-link";
 
 export function SubscriptionActionsDropdown({
   subscription,
@@ -49,7 +49,7 @@ export function SubscriptionActionsDropdown({
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            className="data-[state=open]:bg-surface-50 h-full w-full"
+            className="data-[state=open]:bg-surface-50 size-full"
           >
             {/* More vertical button  */}
             <svg
