@@ -11,7 +11,7 @@ const SectionRoot = ({
   return (
     <div
       className={cn(
-        "flex flex-col divide-y divide-surface-100 rounded-lg border border-surface-100 px-4 py-2.5 text-sm shadow-wg-xs",
+        "divide-surface-100 border-surface-100 shadow-wg-xs flex flex-col divide-y rounded-lg border px-4 py-2.5 text-sm",
         className,
       )}
     >

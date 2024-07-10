@@ -6,6 +6,18 @@ import { withSentryConfig } from "@sentry/nextjs";
 // reactStrictMode helps identify potential problems in the application by running extra checks and warnings.
 const nextConfig = {
   reactStrictMode: true,
+
+  // TODO : Use local image on libraries components and remove that 
+  images: {
+    remotePatterns: [
+        {
+            protocol: 'https',
+            hostname: '**',
+            port: '',
+            pathname: '**',
+        },
+    ],
+},
 };
 
 // Define the Sentry configuration object.

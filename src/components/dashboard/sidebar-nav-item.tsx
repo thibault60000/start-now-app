@@ -30,7 +30,7 @@ export const SidebarNavItem = forwardRef<
         ref={ref}
         href={href}
         className={cn(
-          "group flex w-full items-center gap-3 rounded-md px-4 py-2 transition-colors focus:outline-none focus-visible:bg-surface-700/5 focus-visible:text-surface-900 [&_svg]:shrink-0",
+          "focus-visible:bg-surface-700/5 focus-visible:text-surface-900 group flex w-full items-center gap-3 rounded-md px-4 py-2 transition-colors focus:outline-none [&_svg]:shrink-0",
           isCurrentPage &&
             "bg-surface-700/5 font-medium text-primary [&_svg]:text-primary",
 
@@ -51,9 +51,9 @@ export const SidebarNavItem = forwardRef<
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         >
           <path d="m9 18 6-6-6-6" />
         </svg>

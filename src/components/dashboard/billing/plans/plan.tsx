@@ -1,8 +1,8 @@
 import { type NewPlan } from "@/db/schema";
 import { cn, formatPrice } from "@/lib/utils";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Section } from "../../section";
 import { SignupButton } from "./signup-button";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export function Plan({
   plan,
@@ -21,7 +21,7 @@ export function Plan({
       <Section.Item className="flex-col items-start gap-2">
         <header className="flex w-full items-center justify-between">
           {name ? (
-            <h2 className="text-lg text-surface-900">
+            <h2 className="text-surface-900 text-lg">
               {productName} ({name})
             </h2>
           ) : null}
@@ -38,7 +38,7 @@ export function Plan({
 
       <Section.Item className="flex-col items-start">
         <div className={cn(isCurrent && "opacity-60")}>
-          <span className="mr-0.5 text-xl text-surface-900">
+          <span className="text-surface-900 mr-0.5 text-xl">
             {formatPrice(price)}
           </span>
           {!plan.isUsageBased && interval ? ` per ${interval}` : null}
@@ -59,7 +59,7 @@ export function Plan({
 export function NoPlans() {
   return (
     <section className="prose mt-[10vw] flex flex-col items-center justify-center">
-      <span className="flex size-24 items-center justify-center rounded-full bg-wg-red-50/70">
+      <span className="bg-wg-red-50/70 flex size-24 items-center justify-center rounded-full">
         {/* Search X icon */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -68,9 +68,9 @@ export function NoPlans() {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         >
           <path d="m13.5 8.5-5 5" />
           <path d="m8.5 8.5 5 5" />

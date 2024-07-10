@@ -8,7 +8,6 @@ import {
   unpauseUserSubscription,
   type getSubscriptionURLs,
 } from "@/lib/lemonsqueezy";
-import { LemonSqueezyModalLink } from "./modal-link";
 import { ButtonLoading } from "@/components/ui/loader";
 import {
   DropdownMenu,
@@ -19,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { LemonSqueezyModalLink } from "./modal-link";
 
 export function SubscriptionActionsDropdown({
   subscription,
@@ -40,7 +40,7 @@ export function SubscriptionActionsDropdown({
   return (
     <>
       {loading && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-md bg-surface-50/50">
+        <div className="bg-surface-50/50 absolute inset-0 z-10 flex items-center justify-center rounded-md">
           <ButtonLoading />
         </div>
       )}
@@ -49,20 +49,20 @@ export function SubscriptionActionsDropdown({
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            className="h-full w-full data-[state=open]:bg-surface-50"
+            className="data-[state=open]:bg-surface-50 size-full"
           >
             {/* More vertical button  */}
             <svg
-              className="h-full w-full"
+              className="size-full"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
               <polyline points="8 18 12 22 16 18" />
               <polyline points="8 6 12 2 16 6" />

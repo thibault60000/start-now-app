@@ -3,7 +3,7 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from "@sentry/nextjs";
-import * as Spotlight from '@spotlightjs/spotlight';
+import * as Spotlight from "@spotlightjs/spotlight";
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
 
@@ -27,9 +27,8 @@ Sentry.init({
       blockAllMedia: true,
     }),
   ],
-
 });
 
-if (process.env.NODE_ENV === 'development') {
+if (process.env.NODE_ENV === "development") {
   Spotlight.init();
 }

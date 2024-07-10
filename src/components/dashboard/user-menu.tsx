@@ -21,12 +21,12 @@ export function UserMenu(props: { user?: User }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="group flex w-full items-center justify-between gap-3 rounded-md px-4 py-2 text-surface-700 transition-colors hover:bg-surface-700/5 hover:text-surface-900 focus:outline-none focus-visible:bg-surface-900/5 focus-visible:text-surface-900 disabled:pointer-events-none"
+        className="text-surface-700 hover:bg-surface-700/5 hover:text-surface-900 focus-visible:bg-surface-900/5 focus-visible:text-surface-900 group flex w-full items-center justify-between gap-3 rounded-md px-4 py-2 transition-colors focus:outline-none disabled:pointer-events-none"
         disabled={loading}
       >
         <>
           {loading ? (
-            <div className="flex size-8 items-center justify-center rounded-full bg-surface-200/50">
+            <div className="bg-surface-200/50 flex size-8 items-center justify-center rounded-full">
               <ButtonLoading />
             </div>
           ) : (
@@ -44,16 +44,16 @@ export function UserMenu(props: { user?: User }) {
 
           {/* More Vertical icon */}
           <svg
-            className="h-full w-full"
+            className="size-full"
             xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
             <polyline points="8 18 12 22 16 18" />
             <polyline points="8 6 12 2 16 6" />
@@ -79,9 +79,9 @@ export function UserMenu(props: { user?: User }) {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
               <path d="m9 18 6-6-6-6" />
             </svg>

@@ -1,7 +1,7 @@
 "use client";
 
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { type ReactNode, useEffect } from "react";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 export function LemonSqueezyModalLink({
   href,

@@ -1,4 +1,4 @@
-import { Badge, BadgeProps } from "@/components/ui/badge";
+import { Badge, type BadgeProps } from "@/components/ui/badge";
 import { type SubscriptionStatusType } from "@/types/types";
 
 export function SubscriptionStatus({

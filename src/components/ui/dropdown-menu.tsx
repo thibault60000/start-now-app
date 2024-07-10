@@ -41,9 +41,9 @@ const DropdownMenuSubTrigger = React.forwardRef<
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
       <path d="m9 18 6-6-6-6" />
     </svg>
@@ -127,9 +127,9 @@ const DropdownMenuCheckboxItem = React.forwardRef<
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         >
           <path d="M20 6 9 17l-5-5" />
         </svg>
@@ -163,9 +163,9 @@ const DropdownMenuRadioItem = React.forwardRef<
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         >
           <circle cx="12" cy="12" r="10" />
         </svg>

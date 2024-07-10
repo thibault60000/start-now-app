@@ -23,7 +23,7 @@ export default function DashboardLayout({
         strategy="beforeInteractive"
       />
 
-      <div className="grid h-lvh grid-cols-[270px_1fr] text-sm leading-6 text-surface-500">
+      <div className="text-surface-500 grid h-lvh grid-cols-[270px_1fr] text-sm leading-6">
         <Sidebar />
         {children}
       </div>

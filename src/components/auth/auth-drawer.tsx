@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { loginGithub } from "@/lib/auth";
+import { loginGithub, loginGoogle, loginFacebook } from "@/lib/auth";
 import {
   Drawer,
   DrawerClose,
@@ -22,19 +22,27 @@ import {
 import { useMediaQuery } from "@/app/hooks/use-media-query";
 import { SubmitButton } from "../submit-button";
 import { GithubIcon } from "../icons/github";
+import { FacebookIcon } from "../icons/facebook";
+import { GoogleIcon } from "../icons/google";
 
-export function AuthDrawer({ type = 'sign-in'}: { type: 'sign-in' | 'sign-up'}) {
+export function AuthDrawer({
+  type = "sign-in",
+}: {
+  type: "sign-in" | "sign-up";
+}) {
   const [open, setOpen] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
-  const label: string = type === 'sign-in'  ? 'Sign in' : 'Sign Up'
-  
+  const label: string = type === "sign-in" ? "Sign in" : "Sign Up";
+
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={setOpen}>
         {/* Trigger  */}
         <DialogTrigger asChild>
-          <Button variant={type === 'sign-in' ? 'outline' :'default'}>{label}</Button>
+          <Button variant={type === "sign-in" ? "outline" : "default"}>
+            {label}
+          </Button>
         </DialogTrigger>
 
         {/* Content */}
@@ -44,7 +52,7 @@ export function AuthDrawer({ type = 'sign-in'}: { type: 'sign-in' | 'sign-up'}) 
             <DialogTitle>{label}</DialogTitle>
             {/* Description */}
             <DialogDescription>
-            {label} to your account to continue.
+              {label} to your account to continue.
             </DialogDescription>
           </DialogHeader>
 
@@ -70,7 +78,7 @@ export function AuthDrawer({ type = 'sign-in'}: { type: 'sign-in' | 'sign-up'}) 
 
           {/* Description */}
           <DrawerDescription>
-          {label} to your account to continue.
+            {label} to your account to continue.
           </DrawerDescription>
         </DrawerHeader>
         {/* Form */}
@@ -87,16 +95,43 @@ export function AuthDrawer({ type = 'sign-in'}: { type: 'sign-in' | 'sign-up'}) 
   );
 }
 
-function SignInForm({ label = 'Sign in'}: { label: string }) {
+function SignInForm({ label = "Sign in" }: { label: string }) {
   return (
-    <form
-      action={async () => {
-        await loginGithub();
-      }}
-    >
-      <SubmitButton>
-        <GithubIcon className="mr-2 h-full" /> {label} with GitHub
-      </SubmitButton>
-    </form>
+    <>
+      {/* Github */}
+      <form
+        action={async () => {
+          await loginGithub();
+        }}
+      >
+        <SubmitButton>
+          <GithubIcon className="mr-2 h-full" /> {label} with GitHub
+        </SubmitButton>
+      </form>
+
+      {/* Google */}
+      <form
+        action={async () => {
+          await loginGoogle();
+        }}
+      >
+        <SubmitButton>
+          <GoogleIcon />
+          {label} with Google
+        </SubmitButton>
+      </form>
+
+      {/* FB */}
+      <form
+        action={async () => {
+          await loginFacebook();
+        }}
+      >
+        <SubmitButton className="flex items-center gap-2">
+          <FacebookIcon />
+          {label} with Facebook
+        </SubmitButton>
+      </form>
+    </>
   );
 }

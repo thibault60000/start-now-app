@@ -1,11 +1,7 @@
 // TypeScript configuration for a Next.js project
 {
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ], // Includes type definitions for DOM APIs, DOM iteration, and ESNext features
+    "lib": ["dom", "dom.iterable", "esnext"], // Includes type definitions for DOM APIs, DOM iteration, and ESNext features
     "allowJs": true, // Allows JavaScript files to be compiled alongside TypeScript files
     "skipLibCheck": true, // Disables type checking of declaration files to improve compilation speed
     "strict": true, // Enables all strict type-checking options
@@ -19,27 +15,16 @@
     "forceConsistentCasingInFileNames": true, // Enforces consistent casing in file names
     "noFallthroughCasesInSwitch": true, // Prevents fallthrough cases in switch statements
     "incremental": true, // Enables incremental compilation for faster builds
-    "types": [
-      "@types/accepts"
-    ], // Specifies additional type definitions to include
+    "types": ["@types/accepts"], // Specifies additional type definitions to include
     "plugins": [
       {
         "name": "next" // Uses the Next.js TypeScript plugin for additional features and checks
       }
     ],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ] // Creates an alias for the src directory for simpler imports
+      "@/*": ["./src/*"] // Creates an alias for the src directory for simpler imports
     }
   },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts"
-  ], // Specifies files
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"], // Specifies files
+  "exclude": ["node_modules"]
 }
