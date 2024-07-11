@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SessionProvider } from "next-auth/react";
 import {
   Noto_Sans as FontSans,
   Orbitron as FontOrbitron,
@@ -33,8 +34,9 @@ export default function RootLayout({
           fontSans.variable,
           orbitronFont.variable,
         )}
-      >
+      > <SessionProvider>
         {children}
+        </SessionProvider>
       </body>
     </html>
   );

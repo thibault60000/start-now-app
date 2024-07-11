@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { loginGithub, loginGoogle, loginFacebook } from "@/lib/auth";
 import {
@@ -27,8 +27,10 @@ import { GoogleIcon } from "../icons/google";
 
 export function AuthDrawer({
   type = "sign-in",
+  button,
 }: {
   type: "sign-in" | "sign-up";
+  button?: ReactNode
 }) {
   const [open, setOpen] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -40,9 +42,9 @@ export function AuthDrawer({
       <Dialog open={open} onOpenChange={setOpen}>
         {/* Trigger  */}
         <DialogTrigger asChild>
-          <Button variant={type === "sign-in" ? "outline" : "default"}>
+         { button ? button : <Button variant={type === "sign-in" ? "outline" : "default"}>
             {label}
-          </Button>
+          </Button>}
         </DialogTrigger>
 
         {/* Content */}
@@ -67,7 +69,9 @@ export function AuthDrawer({
     <Drawer open={open} onOpenChange={setOpen}>
       {/* Trigger */}
       <DrawerTrigger asChild>
-        <Button variant="outline">{label}</Button>
+      { button ? button :  <Button variant={type === "sign-in" ? "outline" : "default"}>
+          {label}
+        </Button>}
       </DrawerTrigger>
 
       {/* Content */}
