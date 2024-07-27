@@ -116,7 +116,7 @@ When you create a webhook, you should check at least these two events:
 - `subscription_created`
 - `subscription_updated`
 
-This app demo only processes these two events, but they are enough to get a billing system in place. You could, for example, extend the app to handle successful payment events to list invoices in your billing system (by subscribing to `subscription_payment_success`).
+This app demo only processes these two events, but they are enough to get a subscription system in place. You could, for example, extend the app to handle successful payment events to list invoices in your subscription system (by subscribing to `subscription_payment_success`).
 
 The webhook endpoint in your app is `/api/webhook`, which means if you are manually setting up the webhook, you need to append `/api/webook` to your webhook URL on Lemon Squeezy. For example, `https://your-app-url.com/api/webhook`
 

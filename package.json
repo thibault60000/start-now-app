@@ -40,7 +40,7 @@
     "dev:spotlight": "spotlight-sidecar",
     "format": "prettier --check .",
     "format:fix": "prettier --write --list-different .",
-    "lint": "next lint",
+    "lint": "next lint --fix",
     "ngrok": "ngrok http --domain=presumably-steady-grizzly.ngrok-free.app 3000",
     "percy": "percy exec -- npx npm run test:e2e",
     "prepare": "husky",

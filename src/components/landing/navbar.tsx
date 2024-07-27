@@ -11,7 +11,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  NavigationMenuTrigger
+  NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 
 const Link = ({
@@ -100,13 +100,13 @@ export function Navbar() {
                       <Rocket /> Start Now
                     </span>
                     <span className="text-sm leading-tight text-muted-foreground">
-                      Buy the template and start building your app today.
+                      Buy the boilerplater and start building your app today.
                     </span>
                   </a>
                 </NavigationMenuLink>
               </li>
               <ListItem href="#download" title="Download">
-                Download the template with one click
+                Download the boilerplater with one click
               </ListItem>
               <ListItem href="#documentation" title="Installation">
                 Follow documentation step by step
@@ -146,7 +146,6 @@ export function Navbar() {
         <NavigationMenuItem>
           <Link href="#documentation">Documentation</Link>
         </NavigationMenuItem>
-
       </NavigationMenuList>
     </NavigationMenu>
   );

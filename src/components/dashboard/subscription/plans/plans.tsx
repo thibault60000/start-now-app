@@ -65,7 +65,7 @@ export async function Plans({
         })}
       </div>
 
-      <InfoMessage />
+      {process.env.NODE_ENV === "development" && <InfoMessage />}
     </div>
   );
 }

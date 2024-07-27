@@ -12,7 +12,7 @@ export interface ButtonLoadingProps {
     | "link"
     | null
     | undefined;
-  disabled?: boolean
+  disabled?: boolean;
 }
 export function ButtonLoading(props: ButtonLoadingProps) {
   const { variant = "default" } = props;

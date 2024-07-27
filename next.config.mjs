@@ -7,17 +7,17 @@ import { withSentryConfig } from "@sentry/nextjs";
 const nextConfig = {
   reactStrictMode: true,
 
-  // TODO : Use local image on libraries components and remove that 
+  // TODO : Use local image on libraries components and remove that
   images: {
     remotePatterns: [
-        {
-            protocol: 'https',
-            hostname: '**',
-            port: '',
-            pathname: '**',
-        },
+      {
+        protocol: "https",
+        hostname: "**",
+        port: "",
+        pathname: "**",
+      },
     ],
-},
+  },
 };
 
 // Define the Sentry configuration object.

@@ -5,7 +5,7 @@ import { Sidebar } from "@/components/dashboard/sidebar";
 import { Toaster } from "@/components/toaster";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Lemon Squeezy Next.js Billing Template",
+  title: "Dashboard | Lemon Squeezy Next.js Subscription Boilerplate",
 };
 
 export default function DashboardLayout({

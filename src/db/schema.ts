@@ -112,7 +112,6 @@ export const subscriptions = pgTable("subscription", {
     .references(() => plans.id),
 });
 
-console.log("SCHEMAAAAAA", process.env.POSTGRES_URL);
 if (!process.env.POSTGRES_URL) {
   throw new Error("POSTGRES_URL is not set");
 }

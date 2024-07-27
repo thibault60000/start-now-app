@@ -14,11 +14,11 @@ const emailChannel = new EmailAlertChannel("email-channel-1", {
 export const config = defineConfig({
   projectName: "Next.js Boilerplate", // Name of the Checkly project
   logicalId: "nextjs-boilerplate", // Logical ID for the Checkly configuration
-  repoUrl: "https://github.com/ixartz/Next-js-Boilerplate", // GitHub repository URL
+  repoUrl: "https://github.com/thibault60000/saas-test-lemonsqueezye", // TODO : GitHub repository URL
   checks: {
-    locations: ["us-east-1", "eu-west-1"], // Check locations
+    locations: ["eu-west-1", "us-east-1"], // Check locations
     tags: ["website"], // Tags associated with the checks
-    runtimeId: "2023.09", // Runtime ID/version
+    runtimeId: "2024.07", // Runtime ID/version
     environmentVariables: [
       {
         key: "PRODUCTION_URL",

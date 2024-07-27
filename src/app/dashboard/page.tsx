@@ -9,10 +9,9 @@ export default async function Page() {
 
   return (
     <DashboardContent title="Dashboard">
-      <p>
-        This page is protected by the <code>auth</code> middleware. Navigate to
-        the Billing page to get started.
-      </p>
+      <h2>Welcome to your personal space</h2>
+
+      {/* TODO : Bouton pour acheter */}
 
       {!hasWh && (
         <>

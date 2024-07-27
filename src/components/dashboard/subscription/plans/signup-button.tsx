@@ -9,6 +9,7 @@ import {
   type ElementRef,
 } from "react";
 import { toast } from "sonner";
+import { BadgeCheck, Check } from "lucide-react";
 import { type NewPlan } from "@/db/schema";
 import { changePlan, getCheckoutURL } from "@/lib/lemonsqueezy";
 import { ButtonLoading } from "@/components/ui/loader";
@@ -41,7 +42,7 @@ export const SignupButton = forwardRef<ButtonElement, ButtonProps>(
       ? "Your plan"
       : isChangingPlans
         ? "Switch to this plan"
-        : "Sign up";
+        : "Choose this plan";
 
     // Make sure Lemon.js is loaded
     useEffect(() => {
@@ -54,36 +55,9 @@ export const SignupButton = forwardRef<ButtonElement, ButtonProps>(
     const before = loading ? (
       <ButtonLoading variant="secondary" />
     ) : isCurrent ? (
-      // Check Icon
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M20 6 9 17l-5-5" />
-      </svg>
+      <BadgeCheck />
     ) : (
-      // Plus Icon
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M5 12h14" />
-        <path d="M12 5v14" />
-      </svg>
+      <Check />
     );
 
     return (
