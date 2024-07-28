@@ -1,3 +1,5 @@
+"use client";
+
 import { Suspense } from "react";
 import { Download } from "lucide-react";
 import { DashboardContent } from "@/components/dashboard/content";
@@ -21,7 +23,18 @@ export default function SubscriptionPage() {
 
           <dd className="flex w-fit flex-col gap-1">
             Your need to download your boilerplate here
-            <Button className="w-fit">
+            {/* Download Button */}
+            <Button
+              className="w-fit"
+              onClick={() => {
+                const link = document.createElement("a");
+                link.href = "/test.zip";
+                link.setAttribute("download", "test.zip");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              }}
+            >
               <Download className="mr-2" /> Download
             </Button>
           </dd>
@@ -58,7 +71,7 @@ export default function SubscriptionPage() {
               <li>
                 For <strong>Lemon Squeezy </strong>
                 <p>
-                  - Create account on
+                  - Create account on{" "}
                   <a href="https://app.lemonsqueezy.com/register">
                     LemonSqueezy
                   </a>
@@ -141,7 +154,7 @@ export default function SubscriptionPage() {
                   </pre>
                 </code>
                 <p>
-                  The easiest way is to use the <code> pnpm ngrok</code>
+                  The easiest way is to use the <code>pnpm ngrok</code>
                   shortcut which is present on package.json
                 </p>
                 <p>
@@ -181,7 +194,7 @@ export default function SubscriptionPage() {
               <li>
                 For <strong> Authentication </strong>
                 <p>
-                  Authentication is managed by
+                  Authentication is managed by{" "}
                   <a href="https://authjs.dev/getting-started/installation">
                     Auth.JS
                   </a>
@@ -196,7 +209,7 @@ export default function SubscriptionPage() {
                 <p>
                   - First, you need to generate a random secret key for{" "}
                   <code>AUTH_SECRET</code> in your <code>.env</code> file. On
-                  Linux/MacOS you can use <code> openssl rand -hex 32</code>. On
+                  Linux/MacOS you can use <code>openssl rand -hex 32</code>. On
                   windows, use
                   <a href="https://generate-secret.now.sh/3">this tool</a>
                 </p>
@@ -223,13 +236,13 @@ export default function SubscriptionPage() {
                   <code>src/auth.ts</code> file and buttons on{" "}
                   <code>src\components\auth\auth-drawer.tsx</code> file
                 </p>
+                <p>For each provider, the principle is often the same :</p>
                 <p>
-                  For each provider, the principle is often the same: create an
-                  application, and get an ID and a SECRET. The complexity
-                  depends on the documentation and interfaces of each service.
-                  This is a little out of the scope of this documentation. You
-                  may have to dig a little deeper if the documentation isn't
-                  clear.
+                  create an application, and get an ID and a SECRET. The
+                  complexity depends on the documentation and interfaces of each
+                  service. This is a little out of the scope of this
+                  documentation. You may have to dig a little deeper if the
+                  documentation isn't clear.
                 </p>
               </li>
 
@@ -237,7 +250,7 @@ export default function SubscriptionPage() {
               <li>
                 <strong> Github </strong> Provider
                 <p>
-                  Document is{" "}
+                  Documentation is{" "}
                   <a href="https://authjs.dev/getting-started/providers/github">
                     here
                   </a>
@@ -259,7 +272,7 @@ export default function SubscriptionPage() {
               <li>
                 <strong> Google </strong> Provider
                 <p>
-                  Document is{" "}
+                  Documentation is{" "}
                   <a href="https://authjs.dev/getting-started/providers/google">
                     here
                   </a>
@@ -281,7 +294,7 @@ export default function SubscriptionPage() {
               <li>
                 <strong> Facebook </strong> Provider
                 <p>
-                  Document is{" "}
+                  Documentation is{" "}
                   <a href="https://authjs.dev/getting-started/providers/facebook">
                     here
                   </a>
@@ -325,17 +338,87 @@ export default function SubscriptionPage() {
 
               {/* Sentry TODO */}
               <li>
-                {" "}
                 For <strong> Sentry </strong>{" "}
+                <p>
+                  {" "}
+                  - Create account on <a href="https://sentry.io/">Sentry.io</a>
+                </p>
+                <p>
+                  {" "}
+                  - Create a new project based on <code>
+                    NextJS
+                  </code> template{" "}
+                </p>
+                <p>
+                  {" "}
+                  - Go to <code> Client Keys </code> on your project settings
+                  and copy/past the DSN Key on <code>SENTRY_DSN</code> variable{" "}
+                </p>
+                <p>
+                  {" "}
+                  - Go to your <code> Project Setting</code> on{" "}
+                  <code> General Settings </code> and copy/past your{" "}
+                  <code> Project Name </code> as{" "}
+                  <code> SENTRY_PROJECT_NAME </code>{" "}
+                </p>
+                <p>
+                  {" "}
+                  - And copy/past your <code>Organization Name</code> on{" "}
+                  <code>SENTRY_ORG_NAME</code> variable
+                </p>
+                <p>
+                  {" "}
+                  - Finally copy/past your{" "}
+                  <code> Organization Auth Token </code> on your{" "}
+                  <code> Organization Settings</code> or simply copy/past from
+                  new project screen on <code>SENTRY_AUTH_TOKEN</code>
+                </p>
+                <p>
+                  {" "}
+                  All variables are used on <code>sentry.*.config.ts</code>{" "}
+                  files and <code> next.config.mjs</code> file (and{" "}
+                  <code>CI.yml</code>)
+                </p>
               </li>
 
               {/* Checkly TODO */}
               <li>
-                {" "}
                 For <strong> Checkly </strong>{" "}
+                <p> And for the last env variables</p>
+                <p>
+                  {" "}
+                  - Create account on{" "}
+                  <a href="https://www.checklyhq.com/">Checkly</a>
+                </p>
+                <p>
+                  {" "}
+                  - Set the <code>CHECKY_EMAIL_ADDRESS</code> with your own
+                  email filled on Checkly
+                </p>
+                <p>
+                  {" "}
+                  - Go to your <code>
+                    {" "}
+                    User Settings &#x3009; API Keys{" "}
+                  </code>{" "}
+                  and create a new API key with a name of your choice and set it
+                  to <code>CHECKY_API_KEY</code>
+                </p>
+                <p>
+                  {" "}
+                  - Finally, on the same page, copy/past with the icon button
+                  your <code>Account ID </code> to variable{" "}
+                  <code> CHECKLY_ACCOUNT_ID</code>
+                </p>
               </li>
             </ol>
           </dd>
+
+          {/* 4. Files Tree */}
+          <dt>
+            <h2>4. Files Tree</h2>
+          </dt>
+          <dd></dd>
         </Suspense>
       </dl>
     </DashboardContent>

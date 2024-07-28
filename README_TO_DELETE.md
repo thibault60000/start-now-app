@@ -6,6 +6,73 @@ https://shadcn-landing-page-livid.vercel.app/
 
 https://shipfa.st/
 
+TODO download.js dans /pages/api
+// pages/api/download.js
+import fs from 'fs';
+import path from 'path';
+
+export default function handler(req, res) {
+// Vérifiez si l'utilisateur est authentifié
+// Par exemple, vérifiez un token dans les en-têtes de la requête
+const isAuthenticated = true; // Remplacez par votre logique d'authentification
+
+if (!isAuthenticated) {
+return res.status(403).json({ message: 'Forbidden' });
+}
+
+const filePath = path.resolve('./private', 'example.zip');
+const fileBuffer = fs.readFileSync(filePath);
+
+res.setHeader('Content-Disposition', 'attachment; filename="example.zip"');
+res.setHeader('Content-Type', 'application/zip');
+res.status(200).send(fileBuffer);
+}
+
+voici le bouton
+
+// pages/index.js
+import React from 'react';
+
+const Home = () => {
+const handleDownload = async () => {
+try {
+const response = await fetch('/api/download', {
+method: 'GET',
+headers: {
+'Authorization': 'Bearer YOUR_AUTH_TOKEN', // Ajouter des en-têtes si nécessaire
+},
+});
+
+      if (response.status === 200) {
+        const blob = await response.blob();
+        const link = document.createElement('a');
+        link.href = window.URL.createObjectURL(blob);
+        link.setAttribute('download', 'example.zip');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        console.error('Échec du téléchargement');
+      }
+    } catch (error) {
+      console.error('Erreur lors du téléchargement', error);
+    }
+
+};
+
+return (
+
+<div>
+<h1>Télécharger le fichier ZIP</h1>
+<button onClick={handleDownload}>Télécharger</button>
+</div>
+);
+};
+
+export default Home;
+
+et
+
 ## Prerequisites
 
 ### 4. Set Up the Database
