@@ -100,13 +100,13 @@ export function Navbar() {
                       <Rocket /> Start Now
                     </span>
                     <span className="text-sm leading-tight text-muted-foreground">
-                      Buy the boilerplater and start building your app today.
+                      Buy the boilerplate and start building your app today.
                     </span>
                   </a>
                 </NavigationMenuLink>
               </li>
               <ListItem href="#download" title="Download">
-                Download the boilerplater with one click
+                Download the boilerplate with one click
               </ListItem>
               <ListItem href="#documentation" title="Installation">
                 Follow documentation step by step

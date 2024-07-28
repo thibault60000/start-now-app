@@ -45,7 +45,7 @@ export default function SubscriptionPage() {
           </dt>
           <dd>
             <p>
-              Copy/past <code>.env.example</code> and rename it
+              Copy/past <code>.env.example</code> and rename it{" "}
               <code>.env</code>
             </p>
             <p>
@@ -68,9 +68,7 @@ export default function SubscriptionPage() {
                   dashboard next your register
                 </p>
                 <p>
-                  - Create API Key on <strong>
-                    Settings &#x3009; API
-                  </strong> on
+                  - Create API Key on <strong>Settings &#x3009; API</strong> on{" "}
                   <a href="https://app.lemonsqueezy.com/settings/api">
                     LemonSqueezy Settings
                   </a>
@@ -80,23 +78,78 @@ export default function SubscriptionPage() {
                   it says <code>LEMONSQUEEZY_API_KEY</code>
                 </p>
                 <p>
-                  - Create a Store and copy/past
-                  <code>LEMONSQUEEZY_STORE_ID</code> on Settings &#x3009; Stores
+                  - Create a Store and copy/past{" "}
+                  <code>LEMONSQUEEZY_STORE_ID</code> on{" "}
+                  <code>Settings &#x3009; Stores</code>{" "}
                   <a href="https://app.lemonsqueezy.com/settings/stores">
-                    here </a>
+                    here
+                  </a>
                 </p>
                 <p>
-                  - Finaly, generate a random webhook secret in
+                  - Finaly, generate a random webhook secret in{" "}
                   <code>LEMONSQUEEZY_WEBHOOK_SECRET</code> for example with
                   <a href="https://randomkeygen.com/"> this tool </a>.
                 </p>
                 <p>
                   <em>
                     A webhook secret is a security key that ensures data
-                    receveid from a webhook is genuine and unaltered,
+                    received from a webhook is genuine and unaltered,
                     safeguarding against unauthorized access. we'll talk more
                     about this key later
                   </em>
+                </p>
+              </li>
+
+              {/* Configure WebHook */}
+              <li>
+                For <strong> Webhook </strong> with <strong> Ngrok</strong>
+                <p>
+                  On Local, you need to be able to receive webhook events from
+                  LemonSqueezy to update database for a new payment,
+                  subscription, or an update.
+                </p>
+                <p>
+                  Which means you need to create a accessible URL for the
+                  development project.
+                </p>
+                <p>
+                  A good way to set up this URL is using
+                  <a href="https://ngrok.com/"> Ngrok </a>
+                </p>
+                <p>- Create your account </p>
+                <p>- You can download the client for your OS</p>
+                <p>
+                  - Command to deploy your app online with{" "}
+                  <strong>ephemeral domain</strong> is
+                  <code>
+                    <pre> ngrok http http://localhost:8080 </pre>
+                  </code>
+                </p>
+                <p>
+                  - But you can deploy your app on a static domain on your
+                  <a href="https://dashboard.ngrok.com/get-started/setup/windows">
+                    Setup & Installation
+                  </a>{" "}
+                  block on your account on{" "}
+                  <code> Connect &#x3009; Deploy your app online </code> for
+                  example with this line for me :
+                </p>
+                <code>
+                  <pre>
+                    ngrok http --domain=presumably-steady-grizzly.ngrok-free.app
+                    80
+                  </pre>
+                </code>
+                <p>
+                  The easiest way is to use the <code> pnpm ngrok</code>
+                  shortcut which is present on package.json
+                </p>
+                <p>
+                  You can check your app is running on <code>Endpoint</code>{" "}
+                  section{" "}
+                  <a href="https://dashboard.ngrok.com/cloud-edge/endpoints">
+                    here
+                  </a>
                 </p>
               </li>
 
@@ -104,7 +157,7 @@ export default function SubscriptionPage() {
               <li>
                 For <strong> Neon Database</strong>
                 <p>
-                  - Create account on
+                  - Create account on{" "}
                   <a href="https://neon.tech/"> Neon Tech </a> and create your
                   first <strong> Postgres</strong> database
                 </p>
@@ -119,11 +172,167 @@ export default function SubscriptionPage() {
                   <code>
                     https://console.neon.tech/app/projects/yourProject
                   </code>
-                  and copy/past the string on <strong>
-                    connection string
-                  </strong>
-                  block. It must begin by <code> postgresql://neondb </code>
+                  and copy/past the string on <code>connection string</code>{" "}
+                  block. It must begin by <code>postgresql://neondb</code>
                 </p>
+              </li>
+
+              {/* Authentication */}
+              <li>
+                For <strong> Authentication </strong>
+                <p>
+                  Authentication is managed by
+                  <a href="https://authjs.dev/getting-started/installation">
+                    Auth.JS
+                  </a>
+                </p>
+                <p>
+                  For the moment, this boilerplate accept 3 providers: Google,
+                  Github & Facebook
+                </p>
+                <p>
+                  Soon, magic link will be added for signin on the application
+                </p>
+                <p>
+                  - First, you need to generate a random secret key for{" "}
+                  <code>AUTH_SECRET</code> in your <code>.env</code> file. On
+                  Linux/MacOS you can use <code> openssl rand -hex 32</code>. On
+                  windows, use
+                  <a href="https://generate-secret.now.sh/3">this tool</a>
+                </p>
+                <p>
+                  - Then, you need to provide the URL of your app in{" "}
+                  <code>AUTH_URL</code> on your <code> .env </code> file. For
+                  you localhost, set
+                </p>
+                <code>
+                  <pre>http://localhost:3000/api/auth</pre>
+                </code>
+                <p>
+                  Finally, you need to add the <code> NEXT_PUBLIC_APP_URL</code>{" "}
+                  on your <code>.env</code> file. Here, it's
+                  <code>
+                    <pre>http://localhost:30000</pre>
+                  </code>
+                  on local development
+                </p>
+                <p> The next step is to setup your providers</p>
+                <p>
+                  If you want to disable a provider, remove the associated lines
+                  on <code>.env</code> file and remove occurences on{" "}
+                  <code>src/auth.ts</code> file and buttons on{" "}
+                  <code>src\components\auth\auth-drawer.tsx</code> file
+                </p>
+                <p>
+                  For each provider, the principle is often the same: create an
+                  application, and get an ID and a SECRET. The complexity
+                  depends on the documentation and interfaces of each service.
+                  This is a little out of the scope of this documentation. You
+                  may have to dig a little deeper if the documentation isn't
+                  clear.
+                </p>
+              </li>
+
+              {/* Github */}
+              <li>
+                <strong> Github </strong> Provider
+                <p>
+                  Document is{" "}
+                  <a href="https://authjs.dev/getting-started/providers/github">
+                    here
+                  </a>
+                </p>
+                <p> You need to setup the variables : </p>
+                <code>
+                  <pre>AUTH_GITHUB_ID</pre>
+                  <pre>AUTH_GITHUB_SECRET</pre>
+                </code>
+                <p>
+                  By following{" "}
+                  <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app">
+                    this steps on Github documentation
+                  </a>
+                </p>
+              </li>
+
+              {/* Google */}
+              <li>
+                <strong> Google </strong> Provider
+                <p>
+                  Document is{" "}
+                  <a href="https://authjs.dev/getting-started/providers/google">
+                    here
+                  </a>
+                </p>
+                <p> You need to setup the variables : </p>
+                <code>
+                  <pre>AUTH_GOOGLE_ID</pre>
+                  <pre>AUTH_GOOGLE_SECRET</pre>
+                </code>
+                <p>
+                  By following{" "}
+                  <a href="https://developers.google.com/identity/protocols/oauth2?hl=fr">
+                    this steps on Github documentation
+                  </a>
+                </p>
+              </li>
+
+              {/* Facebook */}
+              <li>
+                <strong> Facebook </strong> Provider
+                <p>
+                  Document is{" "}
+                  <a href="https://authjs.dev/getting-started/providers/facebook">
+                    here
+                  </a>
+                </p>
+                <p> You need to setup the variables : </p>
+                <code>
+                  <pre>AUTH_FACEBOOK_ID</pre>
+                  <pre>AUTH_FACEBOOK_SECRET</pre>
+                </code>
+                <p>
+                  By following{" "}
+                  <a href="https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow">
+                    this steps on Github documentation
+                  </a>
+                </p>
+              </li>
+
+              {/* Percy */}
+              <li>
+                For <strong> Percy </strong>
+                <p>
+                  {" "}
+                  - First, you need to create an account on Percy by
+                  BrowserStack
+                </p>
+                <p> - And create a new project </p>
+                <p>
+                  {" "}
+                  - Go to <code> Project Setting</code> and copy/past{" "}
+                  <code> project key</code> on <code>.env</code> file for the
+                  key <code>PERCY_TOKEN </code>
+                </p>
+                <p>
+                  {" "}
+                  This system is to use Percy on a Github Action with{" "}
+                  <code>.yaml</code> file but you can use the native integration
+                  on the <strong>Percy.io</strong> website linked to your github
+                  account{" "}
+                </p>
+              </li>
+
+              {/* Sentry TODO */}
+              <li>
+                {" "}
+                For <strong> Sentry </strong>{" "}
+              </li>
+
+              {/* Checkly TODO */}
+              <li>
+                {" "}
+                For <strong> Checkly </strong>{" "}
               </li>
             </ol>
           </dd>
