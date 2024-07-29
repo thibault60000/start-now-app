@@ -32,23 +32,24 @@ export async function Sidebar() {
         </SidebarNav.Item>
 
         {/* Subscriptions */}
-        <SidebarNav aria-label="Secondary navigation">
-          <SidebarNav.Item
-            icon={<ShoppingCart />}
-            href="/dashboard/subscription"
-          >
-            Subscriptions
-          </SidebarNav.Item>
-        </SidebarNav>
-
-        {/* Documentation */}
         {subscription.length && (
-          <SidebarNav aria-label="Third navigation">
-            <SidebarNav.Item icon={<Book />} href="/dashboard/documentation">
-              Documentation
+          <SidebarNav aria-label="Secondary navigation">
+            <SidebarNav.Item
+              icon={<ShoppingCart />}
+              href="/dashboard/subscription"
+            >
+              Subscriptions
             </SidebarNav.Item>
           </SidebarNav>
         )}
+
+        {/* Documentation */}
+
+        <SidebarNav aria-label="Third navigation">
+          <SidebarNav.Item icon={<Book />} href="/dashboard/documentation">
+            Documentation
+          </SidebarNav.Item>
+        </SidebarNav>
       </SidebarNav>
 
       <div className="mt-auto flex flex-col justify-stretch gap-3">

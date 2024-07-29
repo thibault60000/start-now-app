@@ -414,11 +414,389 @@ export default function SubscriptionPage() {
             </ol>
           </dd>
 
-          {/* 4. Files Tree */}
+          {/* 4. Database */}
           <dt>
-            <h2>4. Files Tree</h2>
+            <h2>4. Set up the database</h2>
           </dt>
-          <dd></dd>
+
+          <dd>
+            <p>Use Drizzle ORM to set up your database</p>
+            <code>
+              <pre>drizzle-kit generate</pre>
+            </code>
+            <p>And execute your migrations </p>
+            <code>
+              <pre>drizzle-kit push</pre>
+            </code>
+            <p>
+              {" "}
+              To <strong> inspect </strong> your database with a beautiful tool,
+              use{" "}
+            </p>
+            <code>
+              <pre>drizzle-kit studio</pre>
+            </code>
+            <p>
+              {" "}
+              This command execute your Drizzle Studio app running on{" "}
+              <code>https://local.drizzle.studio</code>{" "}
+            </p>
+
+            <p> These command are written in the package.json scripts with </p>
+            <code>
+              <pre>pnpm db:generate</pre>
+              <pre>pnpm db:push</pre>
+              <pre>pnpm db:studio</pre>
+            </code>
+          </dd>
+
+          {/* 5. Start application */}
+          <dt>
+            <h2>5. Start application</h2>
+          </dt>
+
+          <dd>
+            <p> Now, start your application with </p>
+            <code>
+              <pre>pnpm dev</pre>
+            </code>
+            <p>
+              {" "}
+              And access it on <code> localhost:3000 </code>
+            </p>
+          </dd>
+
+          {/* 6. Spotlight for debug */}
+          <dt>
+            <h2>6. Spotlight for debug </h2>
+          </dt>
+          <dd>
+            <p>
+              On production, application use Sentry for Client side, Server Side
+              and on the Edge part, but on localhost, you can debug your
+              application with
+              <strong> Spotlight</strong> debug tool automatically start with{" "}
+              <code> pnpm dev </code> command that used{" "}
+              <code> concurrently </code> library to start{" "}
+              <strong> Spotlight </strong> and <strong> NextJS server </strong>{" "}
+              in parallel
+            </p>
+            <p>
+              {" "}
+              If you don't want to run <code> Spotlight </code>, simply use{" "}
+              <code> pnpm dev:next </code>
+            </p>
+          </dd>
+
+          {/* 7 . Tests */}
+
+          <dt>
+            <h2>7. Run tests</h2>
+          </dt>
+          <dd>
+            <p>
+              {" "}
+              There are <strong> 3 types of test </strong>
+            </p>
+            <p>
+              {" "}
+              - <code> E2E </code>: End to end tests with{" "}
+              <code>Playwright & Percy</code>
+            </p>
+            <p>
+              {" "}
+              - <code> Unit tests </code> with <code> Jest </code>
+            </p>
+            <p>
+              {" "}
+              - <code> Health tests </code> with <code> Checkly </code>
+            </p>
+
+            <p className="my-0.5">
+              {" "}
+              All tests are started on the CI with the{" "}
+              <code> .github/workflows/CI.yml file </code> and{" "}
+              <code> .github/workflows/checky.yml </code> file
+            </p>
+
+            <p>
+              {" "}
+              - To run the <code> Unit tests </code> :
+            </p>
+            <code>
+              <pre>pnpm test</pre>
+            </code>
+
+            <p>
+              - To run the <code> E2E tests </code> :
+            </p>
+            <code>
+              <pre>pnpm test:e2e</pre>
+            </code>
+            <p>
+              Use <code>--ui</code> to open the Playwright interface during
+              tests
+            </p>
+          </dd>
+
+          {/* 7. Commit */}
+          <dt>
+            <h2>7. Commit </h2>
+          </dt>
+          <dd>
+            <p>
+              {" "}
+              Before commit your changes, use the <code> prettier </code>{" "}
+              command to format your files{" "}
+            </p>
+            <code>
+              <pre>pnpm format</pre>
+              <pre>pnpm format:fix # to automatically fix issues</pre>
+            </code>
+            <p>
+              Next, you can use <code> eslint </code> to check your linting with
+              :{" "}
+            </p>
+            <code>
+              <pre>pnpm lint</pre>
+            </code>
+            <p> If your good is ready to push, stage your changes :</p>
+            <code>
+              <pre>git add .</pre>
+            </code>
+            <p>
+              {" "}
+              And use <strong> Commitizen </strong> to create a beautiful and
+              controlled commit{" "}
+            </p>
+            <code>
+              <pre>pnpm commit</pre>
+              <p> And follow the step on your terminal</p>
+            </code>
+            <p> Then , push your files</p>
+          </dd>
+
+          {/* 8. Import UI Component */}
+          <dt>
+            <h2>8. Import UI Component </h2>
+          </dt>
+          <dd>
+            <p>
+              {" "}
+              This boilerplate use <code> TailwindCSS </code> to write CSS with{" "}
+              <strong> classes </strong>
+            </p>
+            <p>
+              To facilitate the development of your project, we use one of the
+              best-known libraries of the moment, <code>Shadcn/UI</code> which
+              uses tailwind and provides most of the essential components for
+              your project to gain in speed.
+            </p>
+            <p>
+              To improve tailwind's ease of use in a react application, we used{" "}
+              <code> clsx </code> to manage multiple classes on a same{" "}
+              <code> class </code> attribute and{" "}
+              <code> class-variance-authority </code> to manage you CSS with
+              TypeScript to have a full control over your StyleSheet output.{" "}
+            </p>
+            <p>
+              {" "}
+              Finally we used <code> tailwind-merge </code> to merge{" "}
+              <code> TailwindCSS </code> classes without conflict on class
+              priorities{" "}
+            </p>
+            <ol>
+              {/* Shadcn UI */}
+              <li>
+                <p>
+                  {" "}
+                  For <strong> Shacdn UI</strong>
+                </p>
+                <p>
+                  {" "}
+                  All components from <strong>Shadcn/UI </strong>{" "}
+                  <a href="https://ui.shadcn.com/docs"> can be found here </a>
+                </p>
+                <p>
+                  {" "}
+                  Shadcn/UI is based on <strong> @radix-ui </strong> (some of
+                  whose imports you will find in your project)
+                </p>
+                <p>
+                  {" "}
+                  To import a component like <strong> Button </strong>, follow{" "}
+                  <a href="https://ui.shadcn.com/docs/components/button">
+                    its documentation
+                  </a>{" "}
+                </p>
+                <p>
+                  {" "}
+                  It works the same way every time. You use a command like{" "}
+                </p>
+                <code>
+                  <pre>npx shadcn-ui@latest add button</pre>
+                </code>
+                <p>
+                  This command installs the component in the{" "}
+                  <code> /src/components/ui </code> folder, which is
+                  automatically excluded from the various formatting/linting
+                  tools so as not to interfere with your code.
+                </p>
+
+                <p>Now, Simply import the component into your file with </p>
+                <code>
+                  <pre>
+                    import &#123; Button &#125; from "@/components/ui/button";
+                  </pre>
+                </code>
+
+                <p>
+                  {" "}
+                  Shadc/ui use <code> Sonner </code> toast system, so this
+                  library is imported into the project{" "}
+                </p>
+              </li>
+
+              {/* Magic UI */}
+              <li>
+                <p>
+                  {" "}
+                  <strong>Magic UI</strong> works in the same way as Shadcn on
+                  its use{" "}
+                </p>
+                <p>
+                  It's the perfect companion with <strong> Shadcn/ui </strong>{" "}
+                  to use top-quality components
+                </p>
+                <p>
+                  You can find documentation for React{" "}
+                  <a href="https://magicui.design/docs/installation/react">
+                    {" "}
+                    here{" "}
+                  </a>
+                </p>
+                <p>
+                  To use a component like <code>Magic Card </code>, simply use{" "}
+                </p>
+                <code>
+                  <pre>npx magicui-cli add magic-card</pre>
+                </code>
+                <p>
+                  {" "}
+                  These command create a component on the{" "}
+                  <code> /src/components/magicui</code> folder like for
+                  shadcn/ui
+                </p>
+                <p> And you can import your component with </p>
+                <code>
+                  <pre>
+                    import &#123; Magic Card &#125; from
+                    "@/components/magicui/magic-card";
+                  </pre>
+                </code>
+                <p>
+                  {" "}
+                  Magic UI use <strong> Framer motion </strong> for some
+                  animations, so this library is imported into the project
+                </p>
+              </li>
+
+              {/* Icons */}
+              <li>
+                <p>
+                  The last point is for icons with{" "}
+                  <strong>Lucide React </strong>
+                </p>
+                <p>It's a library used on Shadcn/ui and Magic UI natively. </p>
+                <p>
+                  This library offers fewer icons than FontAwesome, for example,
+                  but its implementation is very simple and ultra-fast. And the
+                  list of icons covers most of the typical use cases when you
+                  start a project
+                </p>
+                <p>
+                  {" "}
+                  The advantage is that the library is lightweight. You import
+                  only the icons you use. And you can easily modify color, size,
+                  thickness and other characteristics.{" "}
+                </p>
+                <p>
+                  You can find the documentation{" "}
+                  <a href="https://lucide.dev/guide/packages/lucide-react">
+                    {" "}
+                    here{" "}
+                  </a>
+                </p>
+                <p>
+                  {" "}
+                  And the{" "}
+                  <a href="https://lucide.dev/icons/">
+                    list of all icons here
+                  </a>{" "}
+                  (~1500)
+                </p>
+              </li>
+            </ol>
+          </dd>
+
+          {/* 9. Deploy on production */}
+          <dt>
+            <h2>9. Deploy on production </h2>
+          </dt>
+          <dd>
+            <p>
+              {" "}
+              The easiest way to deploy your application is to use{" "}
+              <a href="https://vercel.com/"> Vercel </a>
+            </p>
+            <p>
+              {" "}
+              - Create an account (The best way is to connect with Github
+              directly. Otherwise, you'll need to link your account after
+              registration.)
+            </p>
+            <p>
+              {" "}
+              - Add a new project with the <code> Add New ...</code> button{" "}
+            </p>
+            <p>
+              {" "}
+              - Select <code> Project </code> and choose your Github repository{" "}
+            </p>
+            <p>
+              {" "}
+              - Your application will automatically be recognized as NextJS. If
+              this is not the case, specify it. Then wait for your application
+              to be built and deployed.{" "}
+            </p>
+            <p>
+              - Your application won't work at the moment. You need to go to
+              your project settings and then to{" "}
+              <code>Environment Variables</code>. You'll need to fill in all
+              your variables. You don't need to copy/paste your variables one by
+              one. Simply copy the contents of your .env file and paste it into
+              the first possible environment variable, which will automatically
+              create all the variables.
+            </p>
+            <p>
+              {" "}
+              It's best to have a production version and a development version
+              for each key. (This is mandatory for LemonSqueezy, for example).
+            </p>
+            <ul>
+              <li>
+                {" "}
+                The <code> NEXT_PUBLIC_APP_URL</code> need to be your Vercel
+                domain (generated automatically with a dub name if you don't
+                have a domain)
+              </li>
+              <li>
+                <code>AUTH_URL</code> need to be the same as{" "}
+                <code> NEXT_PUBLIC_APP_URL </code> with <code>/api/auth </code>{" "}
+                suffix
+              </li>
+            </ul>
+          </dd>
         </Suspense>
       </dl>
     </DashboardContent>

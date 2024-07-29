@@ -73,34 +73,6 @@ export default Home;
 
 et
 
-## Prerequisites
-
-### 4. Set Up the Database
-
-Run the following command to set up the database:
-
-```bash
-pnpm db:push
-```
-
-With Drizzle ORM, you can access the database with [Drizzle Studio](https://orm.drizzle.team/drizzle-studio/overview). Run the following command to open Drizzle Studio:
-
-```bash
-pnpm db:studio
-```
-
-Go to https://local.drizzle.studio/ to access the database.
-
-### 5. Run the Development Server
-
-Start the development server:
-
-```bash
-pnpm dev
-```
-
-That's all, you're ready to go!
-
 ## How to set up Webhooks
 
 **This is a required step.**
