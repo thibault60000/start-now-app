@@ -3,11 +3,44 @@
 import {
   getProduct,
   listPrices,
+  ListProducts,
   listProducts,
+  type Product,
   type Variant,
 } from "@lemonsqueezy/lemonsqueezy.js";
 import { db, plans, type NewPlan } from "@/db/schema";
 import { configureLemonSqueezy } from "@/config/lemonsqueezy";
+
+  
+export async function syncOneTimePaymentProducts() {
+  configureLemonSqueezy();
+
+  try {
+    const response = await listProducts({
+      filter: { storeId: process.env.LEMONSQUEEZY_STORE_ID }
+    });
+
+    const products: Product['data'][] | undefined = response.data?.data 
+
+
+    if(!products?.length) return []
+    
+    const oneTimePaymentProducts = products.filter((p: Product['data']) => {
+      const hasPrice = typeof p.attributes?.price === 'number';
+      const isSubscription = p.attributes?.from_price !== null && p.attributes?.to_price !== null;
+      const isPublished = p.attributes?.status === 'published'
+      return hasPrice && !isSubscription && isPublished
+    });
+
+    console.log("oneTimePaymentProducts", oneTimePaymentProducts);
+    
+
+    return oneTimePaymentProducts;
+  } catch (error) {
+    console.error('Erreur lors de la récupération des produits:', error);
+    return [];
+  }
+}
 
 /**
  * This action will sync the product variants from Lemon Squeezy with the

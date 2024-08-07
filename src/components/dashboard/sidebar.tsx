@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Book, LayoutDashboard, ShoppingCart } from "lucide-react";
+import { Book, LayoutDashboard, ShoppingBasket, ShoppingCart } from "lucide-react";
 import { eq } from "drizzle-orm";
 import { auth } from "@/auth";
 import { subscriptions, db } from "@/db/schema";
@@ -32,7 +32,7 @@ export async function Sidebar() {
         </SidebarNav.Item>
 
         {/* Subscriptions */}
-        {subscription.length && (
+      
           <SidebarNav aria-label="Secondary navigation">
             <SidebarNav.Item
               icon={<ShoppingCart />}
@@ -41,7 +41,18 @@ export async function Sidebar() {
               Subscriptions
             </SidebarNav.Item>
           </SidebarNav>
-        )}
+
+         {/* Products */}
+      
+         <SidebarNav aria-label="Secondary navigation">
+            <SidebarNav.Item
+              icon={<ShoppingBasket />}
+              href="/dashboard/product"
+            >
+              Products
+            </SidebarNav.Item>
+          </SidebarNav>
+       
 
         {/* Documentation */}
 

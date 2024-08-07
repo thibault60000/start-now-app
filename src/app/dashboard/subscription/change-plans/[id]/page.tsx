@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { getUserSubscriptions } from "@/lib/lemonsqueezy";
-import { ChangePlans } from "@/components/dashboard/subscription/plans/change-plans";
+import { ChangePlans } from "@/components/dashboard/lemonsqueezy/plans/change-plans";
 import { DashboardContent } from "@/components/dashboard/content";
 import { db, plans } from "@/db/schema";
 import { isValidSubscription } from "@/lib/utils";
