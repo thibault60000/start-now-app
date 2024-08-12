@@ -8,16 +8,16 @@ export function Product({
 }: {
   product: NewProduct;
 }) {
-  const { description, id, productName, name, price } = product?.attributes;
+  const { description, id, productName, productId, price } = product;
 
   console.log("product", product);
   return (
     <Section className="not-prose">
       <Section.Item className="flex-col items-start gap-2">
         <header className="flex w-full items-center justify-between">
-          {name ? (
+          {productName ? (
             <h2 className="text-surface-900 text-lg">
-              {productName} ({name})
+              {productName} ({productName})
             </h2>
           ) : null}
         </header>

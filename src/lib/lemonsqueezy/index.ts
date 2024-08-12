@@ -20,6 +20,9 @@ import {
   webhookEvents,
   type NewSubscription,
   type NewWebhookEvent,
+  NewProduct,
+  orders,
+  NewOrder,
 } from "@/db/schema";
 import { configureLemonSqueezy } from "@/config/lemonsqueezy";
 import { webhookHasData, webhookHasMeta } from "@/lib/typeguards";
@@ -293,6 +296,24 @@ export async function processWebhookEvent(webhookEvent: NewWebhookEvent) {
       })
       .where(eq(webhookEvents.id, webhookEvent.id));
   }
+}
+
+export async function getUserOrder() {
+  const session = await auth();
+  const userId = session?.user?.id
+
+  if (!userId) {
+    notFound();
+  }
+
+  const userOrder: NewOrder = await db 
+    .select()
+    .from(orders)
+    .where(eq(orders.userId, userId))
+    .limit(1)
+    .then((rows) => rows[0])
+  
+  return userOrder
 }
 
 /**

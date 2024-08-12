@@ -1,10 +1,8 @@
 {
-  "id": "6fec18fd-5615-49a3-a507-074c95fb1161",
-  "prevId": "00000000-0000-0000-0000-000000000000",
-  "version": "5",
-  "dialect": "pg",
+  "version": "7",
+  "dialect": "postgresql",
   "tables": {
-    "account": {
+    "public.account": {
       "name": "account",
       "schema": "",
       "columns": {
@@ -80,15 +78,15 @@
         "account_userId_user_id_fk": {
           "name": "account_userId_user_id_fk",
           "tableFrom": "account",
-          "tableTo": "user",
           "columnsFrom": [
             "userId"
           ],
+          "tableTo": "user",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {
@@ -102,7 +100,7 @@
       },
       "uniqueConstraints": {}
     },
-    "plan": {
+    "public.plan": {
       "name": "plan",
       "schema": "",
       "columns": {
@@ -192,14 +190,14 @@
       "uniqueConstraints": {
         "plan_variantId_unique": {
           "name": "plan_variantId_unique",
-          "nullsNotDistinct": false,
           "columns": [
             "variantId"
-          ]
+          ],
+          "nullsNotDistinct": false
         }
       }
     },
-    "session": {
+    "public.session": {
       "name": "session",
       "schema": "",
       "columns": {
@@ -227,21 +225,21 @@
         "session_userId_user_id_fk": {
           "name": "session_userId_user_id_fk",
           "tableFrom": "session",
-          "tableTo": "user",
           "columnsFrom": [
             "userId"
           ],
+          "tableTo": "user",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "cascade"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {}
     },
-    "subscription": {
+    "public.subscription": {
       "name": "subscription",
       "schema": "",
       "columns": {
@@ -349,42 +347,42 @@
         "subscription_userId_user_id_fk": {
           "name": "subscription_userId_user_id_fk",
           "tableFrom": "subscription",
-          "tableTo": "user",
           "columnsFrom": [
             "userId"
           ],
+          "tableTo": "user",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "no action"
         },
         "subscription_planId_plan_id_fk": {
           "name": "subscription_planId_plan_id_fk",
           "tableFrom": "subscription",
-          "tableTo": "plan",
           "columnsFrom": [
             "planId"
           ],
+          "tableTo": "plan",
           "columnsTo": [
             "id"
           ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
+          "onUpdate": "no action",
+          "onDelete": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "subscription_lemonSqueezyId_unique": {
           "name": "subscription_lemonSqueezyId_unique",
-          "nullsNotDistinct": false,
           "columns": [
             "lemonSqueezyId"
-          ]
+          ],
+          "nullsNotDistinct": false
         }
       }
     },
-    "user": {
+    "public.user": {
       "name": "user",
       "schema": "",
       "columns": {
@@ -424,7 +422,7 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {}
     },
-    "verificationToken": {
+    "public.verificationToken": {
       "name": "verificationToken",
       "schema": "",
       "columns": {
@@ -460,7 +458,7 @@
       },
       "uniqueConstraints": {}
     },
-    "webhookEvent": {
+    "public.webhookEvent": {
       "name": "webhookEvent",
       "schema": "",
       "columns": {
@@ -512,8 +510,10 @@
   "enums": {},
   "schemas": {},
   "_meta": {
-    "columns": {},
     "schemas": {},
-    "tables": {}
-  }
+    "tables": {},
+    "columns": {}
+  },
+  "id": "6fec18fd-5615-49a3-a507-074c95fb1161",
+  "prevId": "00000000-0000-0000-0000-000000000000"
 }

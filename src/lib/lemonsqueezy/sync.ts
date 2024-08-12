@@ -3,39 +3,68 @@
 import {
   getProduct,
   listPrices,
-  ListProducts,
   listProducts,
   type Product,
   type Variant,
 } from "@lemonsqueezy/lemonsqueezy.js";
-import { db, plans, type NewPlan } from "@/db/schema";
+import { db, plans, type NewPlan, NewProduct, products } from "@/db/schema";
 import { configureLemonSqueezy } from "@/config/lemonsqueezy";
 
   
 export async function syncOneTimePaymentProducts() {
   configureLemonSqueezy();
 
+  const productsList: NewProduct[] = await db.select().from(products);
+
+  // Helper function to add a product to the productsList array and sync it with the database.
+  async function _addProduct(product: NewProduct) {
+    console.log(`Syncing product "${product.productName}" with the database...`);
+
+    // Sync the product with the plan in the database.
+    await db
+      .insert(products)
+      .values(product)
+      .onConflictDoUpdate({ target: products.productId, set: product });
+
+    console.log(`${product.productName} synced with the database...`);
+
+    productsList.push(product);
+  }
+
   try {
     const response = await listProducts({
       filter: { storeId: process.env.LEMONSQUEEZY_STORE_ID }
     });
 
-    const products: Product['data'][] | undefined = response.data?.data 
+    const allProducts: Product['data'][] | undefined = response.data?.data 
 
-
-    if(!products?.length) return []
+    if(!allProducts?.length) return []
     
-    const oneTimePaymentProducts = products.filter((p: Product['data']) => {
+    const oneTimePaymentProducts = allProducts.filter((p: Product['data']) => {
       const hasPrice = typeof p.attributes?.price === 'number';
       const isSubscription = p.attributes?.from_price !== null && p.attributes?.to_price !== null;
       const isPublished = p.attributes?.status === 'published'
       return hasPrice && !isSubscription && isPublished
     });
 
-    console.log("oneTimePaymentProducts", oneTimePaymentProducts);
-    
+    if(!oneTimePaymentProducts?.length) return []
 
-    return oneTimePaymentProducts;
+    for(const p of oneTimePaymentProducts) {
+      const productAttributes = p.attributes
+
+     const newProduct = {
+          productId: Number(p.id),
+          productName: productAttributes.name,
+          description: productAttributes.description,
+          price: String(productAttributes.price)
+     }
+    
+     console.log("newProduct", newProduct);
+
+      // Push Product
+        await _addProduct(newProduct);
+    }
+    return productsList;
   } catch (error) {
     console.error('Erreur lors de la récupération des produits:', error);
     return [];

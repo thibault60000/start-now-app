@@ -91,12 +91,10 @@ export const plans = pgTable("plan", {
 
 export const products = pgTable("product", {
   id: serial("id").primaryKey(),
-  productId: integer("productId").notNull(),
+  productId: integer("productId").notNull().unique(),
   productName: text("productName"),
-  name: text("name").notNull(),
   description: text("description"),
   price: text("price").notNull(),
-  sort: integer("sort"),
 })
 
 export const orders = pgTable("order", {
