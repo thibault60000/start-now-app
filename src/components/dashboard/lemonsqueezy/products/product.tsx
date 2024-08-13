@@ -2,15 +2,15 @@ import { type NewProduct } from "@/db/schema";
 import {  formatPrice } from "@/lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Section } from "../../section";
+import { BuyProductButton } from "./buy-button";
 
 export function Product({
   product
 }: {
   product: NewProduct;
 }) {
-  const { description, id, productName, productId, price } = product;
+  const { description, productName, price } = product;
 
-  console.log("product", product);
   return (
     <Section className="not-prose">
       <Section.Item className="flex-col items-start gap-2">
@@ -37,6 +37,11 @@ export function Product({
             {formatPrice(price)}
           </span>
         </div>
+
+        <BuyProductButton
+            className="w-full"
+            product={product}>
+        </BuyProductButton>
       </Section.Item>
     </Section>
   );

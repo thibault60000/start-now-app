@@ -74,6 +74,48 @@ export async function getCheckoutURL(variantId: number, embed = false) {
   return checkout.data?.data.attributes.url;
 }
 
+
+export async function getOneTimePaymentURL(productId: number, embed = false) {
+  configureLemonSqueezy();
+
+  const session = await auth();
+
+  if (!session?.user) {
+    throw new Error("User is not authenticated.");
+  }
+
+  if (!process.env.LEMONSQUEEZY_STORE_ID) {
+    throw new Error(
+      "Missing required LEMONSQUEEZY_STORE_ID env variable. Please, set it in your .env file.",
+    );
+  }
+
+  const checkout = await createCheckout(
+    process.env.LEMONSQUEEZY_STORE_ID,
+    productId,
+    {
+      checkoutOptions: {
+        embed,
+        media: false,
+        logo: !embed,
+      },
+      checkoutData: {
+        email: session.user.email ?? undefined,
+        custom: {
+          user_id: session.user.id,
+        },
+      },
+      productOptions: {
+        redirectUrl: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard/subscription/`,
+        receiptButtonText: "Go to Dashboard",
+        receiptThankYouNote: "Thank you for your purchase!",
+      },
+    },
+  );
+
+  return checkout.data?.data.attributes.url;
+}
+
 /**
  * This action will check if a webhook exists on Lemon Squeezy. It will return
  * the webhook if it exists, otherwise it will return undefined.

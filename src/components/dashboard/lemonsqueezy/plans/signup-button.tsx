@@ -9,7 +9,7 @@ import {
   type ElementRef,
 } from "react";
 import { toast } from "sonner";
-import { BadgeCheck, Check } from "lucide-react";
+import { BadgeCheck, Check, LoaderCircle } from "lucide-react";
 import { type NewPlan } from "@/db/schema";
 import { changePlan, getCheckoutURL } from "@/lib/lemonsqueezy";
 import { ButtonLoading } from "@/components/ui/loader";
@@ -53,7 +53,7 @@ export const SignupButton = forwardRef<ButtonElement, ButtonProps>(
 
     // eslint-disable-next-line no-nested-ternary -- disabled
     const before = loading ? (
-      <ButtonLoading variant="secondary" />
+      <LoaderCircle  />
     ) : isCurrent ? (
       <BadgeCheck />
     ) : (
@@ -103,7 +103,7 @@ export const SignupButton = forwardRef<ButtonElement, ButtonProps>(
         }}
         {...otherProps}
       >
-        {before} {label}
+        {before} {!loading ? label  : 'Chargement...'}
       </Button>
     );
   },
