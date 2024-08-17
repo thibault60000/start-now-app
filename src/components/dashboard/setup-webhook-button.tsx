@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { Webhook } from "lucide-react";
 import { setupWebhook } from "@/lib/lemonsqueezy";
 import { ButtonLoading } from "../ui/loader";
 import { Button } from "../ui/button";
-import { Webhook } from "lucide-react";
 
 export function SetupWebhookButton({
   disabled = false,

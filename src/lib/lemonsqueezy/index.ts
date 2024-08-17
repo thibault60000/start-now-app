@@ -21,7 +21,7 @@ import {
   type NewSubscription,
   type NewWebhookEvent,
   orders,
-  NewOrder,
+  type NewOrder,
   products,
 } from "@/db/schema";
 import { configureLemonSqueezy } from "@/config/lemonsqueezy";
@@ -73,7 +73,6 @@ export async function getCheckoutURL(variantId: number, embed = false) {
 
   return checkout.data?.data.attributes.url;
 }
-
 
 export async function getOneTimePaymentURL(productId: number, embed = false) {
   configureLemonSqueezy();
@@ -325,14 +324,16 @@ export async function processWebhookEvent(webhookEvent: NewWebhookEvent) {
       }
     } else if (webhookEvent.eventName.startsWith("order_")) {
       // Handle one-time order payments
-      const attributes: any = eventBody.data.attributes;
-      const productId = attributes.product_id || attributes?.first_order_item?.product_id as number;
+      const attributes = eventBody.data.attributes;
+      const productId =
+       (attributes.product_id ||
+        attributes.first_order_item.product_id) as string;
 
       // Get the corresponding product from the database
       const product = await db
         .select()
         .from(products)
-        .where(eq(products.productId, productId));
+        .where(eq(products.productId, parseInt(productId, 10)));
 
       if (product.length < 1) {
         console.info("Product not found in the database");
@@ -350,7 +351,6 @@ export async function processWebhookEvent(webhookEvent: NewWebhookEvent) {
           userId: eventBody.meta.custom_data.user_id,
           productId: product[0].id,
         };
-
 
         // Create/update the order in the database.
         try {
@@ -384,20 +384,20 @@ export async function processWebhookEvent(webhookEvent: NewWebhookEvent) {
 
 export async function getUserOrder() {
   const session = await auth();
-  const userId = session?.user?.id
+  const userId = session?.user?.id;
 
   if (!userId) {
     notFound();
   }
 
-  const userOrder: NewOrder = await db 
+  const userOrder: NewOrder = await db
     .select()
     .from(orders)
     .where(eq(orders.userId, userId))
     .limit(1)
-    .then((rows) => rows[0])
-  
-  return userOrder
+    .then((rows) => rows[0]);
+
+  return userOrder;
 }
 
 /**

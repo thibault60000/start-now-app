@@ -9,9 +9,9 @@ import {
   type ElementRef,
 } from "react";
 import { toast } from "sonner";
-import {  Check, LoaderCircle } from "lucide-react";
-import { NewProduct, } from "@/db/schema";
-import {  getOneTimePaymentURL } from "@/lib/lemonsqueezy";
+import { Check, LoaderCircle } from "lucide-react";
+import { type NewProduct } from "@/db/schema";
+import { getOneTimePaymentURL } from "@/lib/lemonsqueezy";
 import { Button } from "@/components/ui/button";
 
 type ButtonElement = ElementRef<typeof Button>;
@@ -24,13 +24,9 @@ export const BuyProductButton = forwardRef<ButtonElement, ButtonProps>(
   (props, ref) => {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
-    const {
-      embed = true,
-      product,
-      ...otherProps
-    } = props;
+    const { embed = true, product, ...otherProps } = props;
 
-    const label = "Choose this product"
+    const label = "Choose this product";
 
     // Make sure Lemon.js is loaded
     useEffect(() => {
@@ -39,15 +35,13 @@ export const BuyProductButton = forwardRef<ButtonElement, ButtonProps>(
       }
     }, []);
 
-    // eslint-disable-next-line no-nested-ternary -- disabled
-    const before = loading ? (
-      <LoaderCircle  />
-    ) :  <Check />
+     
+    const before = loading ? <LoaderCircle /> : <Check />;
 
     return (
       <Button
         ref={ref}
-        disabled={loading  || props.disabled}
+        disabled={loading || props.disabled}
         onClick={async () => {
           // Otherwise, create a checkout and open the Lemon.js modal.
           let checkoutUrl: string | undefined = "";
@@ -70,7 +64,7 @@ export const BuyProductButton = forwardRef<ButtonElement, ButtonProps>(
         }}
         {...otherProps}
       >
-        {before} {!loading ? label  : 'Chargement...'}
+        {before} {!loading ? label : "Chargement..."}
       </Button>
     );
   },

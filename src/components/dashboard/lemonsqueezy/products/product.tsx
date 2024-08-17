@@ -1,15 +1,11 @@
 import { type NewProduct } from "@/db/schema";
-import {  formatPrice } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Section } from "../../section";
 import { BuyProductButton } from "./buy-button";
 
-export function Product({
-  product
-}: {
-  product: NewProduct;
-}) {
-  const { description ,id , productName, name, price } = product;
+export function Product({ product }: { product: NewProduct }) {
+  const { description, productName, name, price } = product;
 
   return (
     <Section className="not-prose">
@@ -39,9 +35,9 @@ export function Product({
         </div>
 
         <BuyProductButton
-            className="w-full"
-            product={product}>
-        </BuyProductButton>
+          className="w-full"
+          product={product}
+        ></BuyProductButton>
       </Section.Item>
     </Section>
   );

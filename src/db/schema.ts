@@ -98,7 +98,7 @@ export const products = pgTable("product", {
   name: text("name").notNull(),
   price: text("price").notNull(),
   sort: integer("sort"),
-})
+});
 
 export const orders = pgTable("order", {
   id: serial("id").primaryKey(),
@@ -115,8 +115,7 @@ export const orders = pgTable("order", {
   productId: integer("productId")
     .notNull()
     .references(() => products.id),
-})
-
+});
 
 export const subscriptions = pgTable("subscription", {
   id: serial("id").primaryKey(),
@@ -149,8 +148,8 @@ if (!process.env.POSTGRES_URL) {
 export type NewPlan = typeof plans.$inferInsert;
 export type NewWebhookEvent = typeof webhookEvents.$inferInsert;
 export type NewSubscription = typeof subscriptions.$inferInsert;
-export type NewProduct = typeof products.$inferInsert
-export type NewOrder = typeof orders.$inferInsert
+export type NewProduct = typeof products.$inferInsert;
+export type NewOrder = typeof orders.$inferInsert;
 
 export const sql = neon<boolean, boolean>(process.env.POSTGRES_URL);
 export const db = drizzle(sql);
