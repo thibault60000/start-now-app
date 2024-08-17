@@ -20,9 +20,9 @@ import {
   webhookEvents,
   type NewSubscription,
   type NewWebhookEvent,
-  NewProduct,
   orders,
   NewOrder,
+  products,
 } from "@/db/schema";
 import { configureLemonSqueezy } from "@/config/lemonsqueezy";
 import { webhookHasData, webhookHasMeta } from "@/lib/typeguards";
@@ -91,8 +91,8 @@ export async function getOneTimePaymentURL(productId: number, embed = false) {
   }
 
   const checkout = await createCheckout(
-    process.env.LEMONSQUEEZY_STORE_ID,
-    productId,
+    process.env.LEMONSQUEEZY_STORE_ID, // 107491
+    Number(productId), // 32693
     {
       checkoutOptions: {
         embed,
@@ -100,6 +100,8 @@ export async function getOneTimePaymentURL(productId: number, embed = false) {
         logo: !embed,
       },
       checkoutData: {
+        // email: 'thibault.jeanpierre.dev@gmail.com',
+        // { user_id: 'af9b7bdc-c030-4076-9b4a-47d87731b77f' }
         email: session.user.email ?? undefined,
         custom: {
           user_id: session.user.id,
@@ -322,8 +324,48 @@ export async function processWebhookEvent(webhookEvent: NewWebhookEvent) {
         }
       }
     } else if (webhookEvent.eventName.startsWith("order_")) {
-      // Save orders; eventBody is a "Order"
-      /* Not implemented */
+      // Handle one-time order payments
+      const attributes: any = eventBody.data.attributes;
+      const productId = attributes.product_id || attributes?.first_order_item?.product_id as number;
+
+      // Get the corresponding product from the database
+      const product = await db
+        .select()
+        .from(products)
+        .where(eq(products.productId, productId));
+
+      if (product.length < 1) {
+        console.info("Product not found in the database");
+        processingError = `Product with productId ${productId} not found.`;
+      } else {
+        // Prepare the order data
+        const orderData: NewOrder = {
+          lemonSqueezyId: eventBody.data.id,
+          orderId: attributes.order_number as number,
+          name: attributes.user_name as string,
+          email: attributes.user_email as string,
+          status: attributes.status as string,
+          statusFormatted: attributes.status_formatted as string,
+          price: attributes.total?.toString() ?? "",
+          userId: eventBody.meta.custom_data.user_id,
+          productId: product[0].id,
+        };
+
+
+        // Create/update the order in the database.
+        try {
+          await db.insert(orders).values(orderData).onConflictDoUpdate({
+            target: orders.lemonSqueezyId,
+            set: orderData,
+          });
+
+          console.info("Order created/updated in the database");
+        } catch (error) {
+          console.info("Failed to create/update the order in the database");
+          processingError = `Failed to upsert Order #${orderData.lemonSqueezyId} to the database.`;
+          console.error(error);
+        }
+      }
     } else if (webhookEvent.eventName.startsWith("license_")) {
       // Save license keys; eventBody is a "License key"
       /* Not implemented */

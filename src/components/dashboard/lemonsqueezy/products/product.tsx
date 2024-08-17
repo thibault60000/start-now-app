@@ -9,15 +9,15 @@ export function Product({
 }: {
   product: NewProduct;
 }) {
-  const { description, productName, price } = product;
+  const { description ,id , productName, name, price } = product;
 
   return (
     <Section className="not-prose">
       <Section.Item className="flex-col items-start gap-2">
         <header className="flex w-full items-center justify-between">
-          {productName ? (
+          {name ? (
             <h2 className="text-surface-900 text-lg">
-              {productName} ({productName})
+              {productName} ({name})
             </h2>
           ) : null}
         </header>

@@ -11,8 +11,7 @@ import {
 import { toast } from "sonner";
 import {  Check, LoaderCircle } from "lucide-react";
 import { NewProduct, } from "@/db/schema";
-import { getCheckoutURL, getOneTimePaymentURL } from "@/lib/lemonsqueezy";
-import { ButtonLoading } from "@/components/ui/loader";
+import {  getOneTimePaymentURL } from "@/lib/lemonsqueezy";
 import { Button } from "@/components/ui/button";
 
 type ButtonElement = ElementRef<typeof Button>;
@@ -54,7 +53,7 @@ export const BuyProductButton = forwardRef<ButtonElement, ButtonProps>(
           let checkoutUrl: string | undefined = "";
           try {
             setLoading(true);
-            checkoutUrl = await getOneTimePaymentURL(product.productId, embed);
+            checkoutUrl = await getOneTimePaymentURL(product.variantId, embed);
           } catch (error) {
             setLoading(false);
             toast("Error creating a checkout.", {

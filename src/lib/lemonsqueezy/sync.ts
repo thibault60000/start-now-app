@@ -17,52 +17,80 @@ export async function syncOneTimePaymentProducts() {
   const productsList: NewProduct[] = await db.select().from(products);
 
   // Helper function to add a product to the productsList array and sync it with the database.
-  async function _addProduct(product: NewProduct) {
-    console.log(`Syncing product "${product.productName}" with the database...`);
+  async function _addVariant(variant: NewProduct) {
+    console.log(`Syncing variant ${variant.name}" with the database...`);
 
     // Sync the product with the plan in the database.
     await db
       .insert(products)
-      .values(product)
-      .onConflictDoUpdate({ target: products.productId, set: product });
+      .values(variant)
+      .onConflictDoUpdate({ target: products.variantId, set: variant });
 
-    console.log(`${product.productName} synced with the database...`);
+    console.info(`${variant.name} synced with the database...`);
 
-    productsList.push(product);
+    productsList.push(variant);
   }
 
   try {
-    const response = await listProducts({
-      filter: { storeId: process.env.LEMONSQUEEZY_STORE_ID }
+    const products = await listProducts({
+      filter: { storeId: process.env.LEMONSQUEEZY_STORE_ID },
+      include: ["variants"]
     });
 
-    const allProducts: Product['data'][] | undefined = response.data?.data 
+    const allVariants = products.data?.included as Variant["data"][] | undefined;
 
-    if(!allProducts?.length) return []
-    
-    const oneTimePaymentProducts = allProducts.filter((p: Product['data']) => {
-      const hasPrice = typeof p.attributes?.price === 'number';
-      const isSubscription = p.attributes?.from_price !== null && p.attributes?.to_price !== null;
-      const isPublished = p.attributes?.status === 'published'
+    if(!allVariants?.length) return []
+    const oneTimePaymentProducts = allVariants?.filter((v:  Variant["data"]) => {
+      const variant = v.attributes
+      const hasPrice = typeof variant?.price === 'number';
+      const isSubscription = variant?.is_subscription === true
+      const isPublished = variant.status === 'published'
       return hasPrice && !isSubscription && isPublished
     });
 
-    if(!oneTimePaymentProducts?.length) return []
+    if (oneTimePaymentProducts) {
+      for (const v of oneTimePaymentProducts) {
+        const variant = v.attributes;
+  
+        // Skip draft variants or if there's more than one variant, skip the default
+        // variant. See https://docs.lemonsqueezy.com/api/variants
+        if (
+          variant.status === "draft" ||
+          (oneTimePaymentProducts.length !== 1 && variant.status === "pending")
+        ) {
+          // `return` exits the function entirely, not just the current iteration.
+          continue;
+        }
+  
+        // Fetch the Product name.
+        const productName =
+          (await getProduct(variant.product_id)).data?.data.attributes.name ?? "";
+  
+        // Fetch the Price object.
+        const variantPriceObject = await listPrices({
+          filter: {
+            variantId: v.id,
+          },
+        });
+        const currentPriceObj = variantPriceObject.data?.data.at(0);
+        const isUsageBased = currentPriceObj?.attributes.usage_aggregation !== null;
+        const price = isUsageBased
+        ? currentPriceObj?.attributes.unit_price_decimal
+        : currentPriceObj.attributes.unit_price;
 
-    for(const p of oneTimePaymentProducts) {
-      const productAttributes = p.attributes
 
-     const newProduct = {
-          productId: Number(p.id),
-          productName: productAttributes.name,
-          description: productAttributes.description,
-          price: String(productAttributes.price)
-     }
-    
-     console.log("newProduct", newProduct);
-
-      // Push Product
-        await _addProduct(newProduct);
+        const priceString = price !== null ? price?.toString() ?? "" : "";
+  
+        await _addVariant({
+          name: variant.name,
+          description: variant.description,
+          price: priceString,
+          productId: variant.product_id,
+          productName,
+          variantId: parseInt(v.id) as unknown as number,
+          sort: variant.sort,
+        });
+      }
     }
     return productsList;
   } catch (error) {
