@@ -2,11 +2,12 @@
 
 - ⚡ NextJS 14
 - 🔥 Type checking Typescript
-- 💎 Integrate with TailwindCss
+- 💎 Integration with TailwindCSS
 - 🔒 Authentication with Auth.JS
-- 🍋 Payment as subscription with LemonSqueezy
+- 🍋 Payment as subscription/payment with LemonSqueezy
 - 👤 Passwordless Authentication with Social Auth (Google, Github,...etc)
 - 📦 Type-safe ORM with DrizzleORM, compatible with PostgreSQL, SQLite, and MySQL
+- 🖌️ UI Components with Shadcn UI (based on Radix) and Magic UI beautiful components
 - 🔴 Validation library with Zod
 - 📏 Linter with Eslint
 - 💖 Code Formatter with Prettier

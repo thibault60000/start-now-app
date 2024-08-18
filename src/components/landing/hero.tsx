@@ -28,7 +28,7 @@ export function Hero() {
       {/* Heading */}
       <WordPullUp
         className="text-4xl font-bold tracking-[-0.02em] text-black dark:text-white md:text-7xl md:leading-[5rem]"
-        words="Next Generation %Starter% Template"
+        words="Next Generation %Starter% Boilerplate"
       />
 
       <motion.div

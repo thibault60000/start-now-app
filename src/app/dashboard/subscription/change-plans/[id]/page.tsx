@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { getUserSubscriptions } from "@/lib/lemonsqueezy";
-import { ChangePlans } from "@/components/dashboard/billing/plans/change-plans";
+import { ChangePlans } from "@/components/dashboard/lemonsqueezy/plans/change-plans";
 import { DashboardContent } from "@/components/dashboard/content";
 import { db, plans } from "@/db/schema";
 import { isValidSubscription } from "@/lib/utils";
@@ -39,7 +39,7 @@ export default async function ChangePlansPage({
   );
 
   if (!isCurrentPlan) {
-    redirect("/dashboard/billing");
+    redirect("/dashboard/subscription");
   }
 
   const currentPlan = await db
@@ -58,7 +58,7 @@ export default async function ChangePlansPage({
       action={
         <div className="flex items-center gap-4">
           <Button variant="secondary">
-            <Link href="/dashboard/billing">Back to Billing</Link>
+            <Link href="/dashboard/subscription">Back to Subscriptions</Link>
           </Button>
         </div>
       }

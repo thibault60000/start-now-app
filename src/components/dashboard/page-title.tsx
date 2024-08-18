@@ -19,7 +19,7 @@ export const PageTitle = forwardRef<
       {...otherProps}
     >
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl text-foreground">{children}</h1>
+        <h1 className="text-3xl font-semibold text-orange-500">{children}</h1>
         {action}
       </div>
 

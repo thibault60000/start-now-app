@@ -121,7 +121,7 @@ function SignInForm({ label = "Sign in" }: { label: string }) {
         </SubmitButton>
       </form>
 
-      {/* FB */}
+      {/* Facebook */}
       <form
         action={async () => {
           await loginFacebook();

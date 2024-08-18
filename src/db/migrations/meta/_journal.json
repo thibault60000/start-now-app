@@ -8,6 +8,34 @@
       "when": 1709354465207,
       "tag": "0000_nifty_patch",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1723229675980,
+      "tag": "0001_hard_madelyne_pryor",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1723496815771,
+      "tag": "0002_naive_fabian_cortez",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1723496952569,
+      "tag": "0003_flashy_tag",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1723916886268,
+      "tag": "0004_glossy_the_captain",
+      "breakpoints": true
     }
   ]
 }

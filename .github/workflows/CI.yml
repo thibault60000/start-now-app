@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read # to fetch code (actions/checkout)
 
+env:
+  CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
+  CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
+  ENVIRONMENT_URL: ${{ github.event.deployment_status.environment_url }}
+  CHECKLY_TEST_ENVIRONMENT: ${{ github.event.deployment_status.environment }}
+
 jobs:
   build:
     concurrency:
@@ -35,8 +41,11 @@ jobs:
       AUTH_URL: ${{ secrets.AUTH_URL }}
 
     steps:
-      - name: Checkout Commit
+      - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          ref: "${{ github.event.deployment_status.deployment.ref }}"
+          fetch-depth: 0 # Retrieve Git history, needed to verify commits
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4.0.0
@@ -44,57 +53,47 @@ jobs:
           version: next-9
           standalone: true
 
-      - name: Setup Node
+      - name: Setup Node.js Environment
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           cache: "pnpm"
-      - name: Install npm@7
-        run: npm add --global npm@7
 
-      - name: pnpm install
-        run: pnpm install
-
-      - name: Audit
-        run: pnpm audit
-
-      - name: Checkout repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0 # Retrieve Git history, needed to verify commits
-
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v2
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: "pnpm"
-
-      - name: Install pnpm
-        run: npm install -g pnpm@latest
-
-      - name: Install dependencies
+      - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      # Sentry
-      - name: Set SENTRY_AUTH_TOKEN environment variable
-        run: |
-          if [[ -n "${{ secrets.SENTRY_AUTH_TOKEN }}" ]]; then
-            echo "SENTRY_AUTH_TOKEN=${{ secrets.SENTRY_AUTH_TOKEN }}" >> $GITHUB_ENV
-          fi
+      - name: Audit Dependencies
+        run: pnpm audit
 
-      # Build
+      - name: Set Branch Name
+        run: echo "CHECKLY_TEST_REPO_BRANCH=${GITHUB_REF##*/}" >> $GITHUB_ENV
+
+      - name: Set SENTRY_AUTH_TOKEN environment variable
+        run: echo "SENTRY_AUTH_TOKEN=${{ secrets.SENTRY_AUTH_TOKEN }}" >> $GITHUB_ENV
+
       - name: Build Next.js
         run: pnpm run build
 
-      # Validate commits with commitlint
-      - if: github.event_name == 'pull_request'
-        name: Validate all commits from PR
+      - name: Validate PR Commits
+        if: github.event_name == 'pull_request'
         run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
-      # Linting
-      - name: Linter
+      - name: Lint Code
         run: pnpm run lint
 
-      # Install Playwright
       - name: Install Playwright
         run: npx playwright install --with-deps
+
+      # - name: Run Checkly Tests
+      #   id: run-checks
+      #   env:
+      #     CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
+      #     CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
+      #   run: npx checkly test -e ENVIRONMENT_URL=${{ env.ENVIRONMENT_URL }} --reporter=github --record
+
+      # - name: Create Test Summary
+      #   run: cat checkly-github-report.md > $GITHUB_STEP_SUMMARY
+
+      # - name: Deploy Checkly Checks
+      #   if: steps.run-checks.outcome == 'success' && github.event.deployment_status.environment == 'Production'
+      #   run: npx checkly deploy --force

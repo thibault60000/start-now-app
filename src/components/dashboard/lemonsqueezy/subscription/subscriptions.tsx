@@ -16,8 +16,8 @@ export async function Subscriptions() {
   if (userSubscriptions.length === 0) {
     return (
       <p className="not-prose mb-2">
-        It appears that you do not have any subscriptions. Please sign up for a
-        plan below.
+        It appears that you do not have any subscriptions. Please choose a
+        subscription plan to continue
       </p>
     );
   }

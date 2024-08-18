@@ -7,10 +7,10 @@ export async function ChangePlans({ currentPlan }: { currentPlan?: NewPlan }) {
   const allPlans: NewPlan[] = await db.select().from(plans);
   const userSubscriptions = await getUserSubscriptions();
 
-  // If user does not have a valid subscription, redirect to the billing page, or
-  // if there are no plans in the database, redirect to the billing page to fetch.
+  // If user does not have a valid subscription, redirect to the subscription page, or
+  // if there are no plans in the database, redirect to the subscription page to fetch.
   if (!userSubscriptions.length || !allPlans.length) {
-    redirect("/dashboard/billing");
+    redirect("/dashboard/subscription");
   }
 
   const isCurrentPlanUsageBased = currentPlan?.isUsageBased;

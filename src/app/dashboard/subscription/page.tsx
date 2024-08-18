@@ -1,17 +1,17 @@
 import { Suspense } from "react";
-import { Plans } from "@/components/dashboard/billing/plans/plans";
-import { Subscriptions } from "@/components/dashboard/billing/subscription/subscriptions";
 import { DashboardContent } from "@/components/dashboard/content";
 import { PlansSkeleton } from "@/components/dashboard/skeletons/plans";
 import { CardSkeleton } from "@/components/dashboard/skeletons/card";
+import { Plans } from "@/components/dashboard/lemonsqueezy/plans/plans";
+import { Subscriptions } from "@/components/dashboard/lemonsqueezy/subscription/subscriptions";
 
 export const dynamic = "force-dynamic";
 
-export default function BillingPage() {
+export default function SubscriptionPage() {
   return (
     <DashboardContent
-      title="Billing"
-      subtitle="View and manage your billing information."
+      title="Subscription"
+      subtitle="View and manage your Subscriptions."
     >
       <div>
         <Suspense fallback={<CardSkeleton className="h-[106px]" />}>

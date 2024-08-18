@@ -73,4 +73,12 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  code pre {
+    @apply !mb-1 !mt-0 py-0.5;
+  }
+
+  code:not(:has(> pre)) {
+    @apply my-0.5 whitespace-pre !bg-amber-500;
+  }
 }
