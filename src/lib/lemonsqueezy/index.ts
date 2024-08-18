@@ -325,8 +325,7 @@ export async function processWebhookEvent(webhookEvent: NewWebhookEvent) {
     } else if (webhookEvent.eventName.startsWith("order_")) {
       // Handle one-time order payments
       const attributes = eventBody.data.attributes;
-      const productId =
-       (attributes.product_id ||
+      const productId = (attributes.product_id ||
         attributes.first_order_item.product_id) as string;
 
       // Get the corresponding product from the database

@@ -4,11 +4,10 @@ import { getUserOrder } from "@/lib/lemonsqueezy";
 import { InfoMessage, NoProducts, Product } from "./product";
 
 export async function Products() {
+  const userOrder = await getUserOrder();
   let allProducts: NewProduct[] = await db.select().from(products);
 
-  const userOrder = await getUserOrder();
-
-  if (userOrder.id) {
+  if (userOrder?.id) {
     const hasValidOrder =
       userOrder.status !== "unpaid" && userOrder.status !== "cancelled";
 

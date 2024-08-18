@@ -134,10 +134,10 @@ export default function SubscriptionPage() {
                 <p>
                   - Command to deploy your app online with{" "}
                   <strong>ephemeral domain</strong> is
-                  <code>
-                    <pre> ngrok http http://localhost:8080 </pre>
-                  </code>
                 </p>
+                <code>
+                  <pre> ngrok http http://localhost:8080 </pre>
+                </code>
                 <p>
                   - But you can deploy your app on a static domain on your
                   <a href="https://dashboard.ngrok.com/get-started/setup/windows">
@@ -224,11 +224,11 @@ export default function SubscriptionPage() {
                 <p>
                   Finally, you need to add the <code> NEXT_PUBLIC_APP_URL</code>{" "}
                   on your <code>.env</code> file. Here, it's
-                  <code>
-                    <pre>http://localhost:30000</pre>
-                  </code>
-                  on local development
                 </p>
+                <code>
+                  <pre>http://localhost:30000</pre>
+                </code>
+                <p> on local development</p>
                 <p> The next step is to setup your providers</p>
                 <p>
                   If you want to disable a provider, remove the associated lines

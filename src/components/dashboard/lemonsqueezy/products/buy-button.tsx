@@ -35,7 +35,6 @@ export const BuyProductButton = forwardRef<ButtonElement, ButtonProps>(
       }
     }, []);
 
-     
     const before = loading ? <LoaderCircle /> : <Check />;
 
     return (
