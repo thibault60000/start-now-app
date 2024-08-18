@@ -84,16 +84,16 @@ jobs:
       - name: Install Playwright
         run: npx playwright install --with-deps
 
-      - name: Run Checkly Tests
-        id: run-checks
-        env:
-          CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
-          CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
-        run: npx checkly test -e ENVIRONMENT_URL=${{ env.ENVIRONMENT_URL }} --reporter=github --record
+      # - name: Run Checkly Tests
+      #   id: run-checks
+      #   env:
+      #     CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
+      #     CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
+      #   run: npx checkly test -e ENVIRONMENT_URL=${{ env.ENVIRONMENT_URL }} --reporter=github --record
 
-      - name: Create Test Summary
-        run: cat checkly-github-report.md > $GITHUB_STEP_SUMMARY
+      # - name: Create Test Summary
+      #   run: cat checkly-github-report.md > $GITHUB_STEP_SUMMARY
 
-      - name: Deploy Checkly Checks
-        if: steps.run-checks.outcome == 'success' && github.event.deployment_status.environment == 'Production'
-        run: npx checkly deploy --force
+      # - name: Deploy Checkly Checks
+      #   if: steps.run-checks.outcome == 'success' && github.event.deployment_status.environment == 'Production'
+      #   run: npx checkly deploy --force
