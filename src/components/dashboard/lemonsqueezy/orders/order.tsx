@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { NewOrder, db, products } from "@/db/schema";
+import { type NewOrder, db, products } from "@/db/schema";
 import { formatPrice } from "@/lib/utils";
 import { Section } from "../../section";
 
@@ -11,11 +11,11 @@ export async function Order({ order }: { order: NewOrder }) {
     .where(eq(products.id, productId))
     .then((res) => res[0]);
 
-    if (!product) {
+  if (!product.id) {
     return null;
   }
 
-  const { productName, name, id, description, price } = product;
+  const { productName, name, description, price } = product;
 
   return (
     <Section className="not-prose">

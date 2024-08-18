@@ -31,46 +31,34 @@ export async function Sidebar() {
       </div>
 
       {/* Dashboard */}
-    <SidebarNav>
-
-  
+      <SidebarNav>
         <SidebarNav.Item icon={<LayoutDashboard />} href="/dashboard">
           Dashboard
         </SidebarNav.Item>
 
         {/* Subscriptions */}
 
-          <SidebarNav.Item
-            icon={<ShoppingCart />}
-            href="/dashboard/subscription"
-          >
-            Subscriptions
-          </SidebarNav.Item>
-   
+        <SidebarNav.Item icon={<ShoppingCart />} href="/dashboard/subscription">
+          Subscriptions
+        </SidebarNav.Item>
 
         {/* Products and Orders */}
         {hasOrder ? (
-            <SidebarNav.Item icon={<ListCheck />} href="/dashboard/order">
-              Orders
-            </SidebarNav.Item>
-        
+          <SidebarNav.Item icon={<ListCheck />} href="/dashboard/order">
+            Orders
+          </SidebarNav.Item>
         ) : (
-          
-            <SidebarNav.Item
-              icon={<ShoppingBasket />}
-              href="/dashboard/product"
-            >
-              Products
-            </SidebarNav.Item>
-        
+          <SidebarNav.Item icon={<ShoppingBasket />} href="/dashboard/product">
+            Products
+          </SidebarNav.Item>
         )}
-    
-      {/* Documentation */}
-      
+
+        {/* Documentation */}
+
         <SidebarNav.Item icon={<Book />} href="/dashboard/documentation">
           Documentation
         </SidebarNav.Item>
-        </SidebarNav>
+      </SidebarNav>
 
       <div className="mt-auto flex flex-col justify-stretch gap-3">
         <UserMenu user={session?.user} />

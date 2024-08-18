@@ -4,7 +4,7 @@ import { Order } from "./order";
 export async function Orders() {
   const userOrder = await getUserOrder();
 
-  if (userOrder?.id) {
+  if (userOrder.id) {
     const hasValidOrder =
       userOrder.status !== "unpaid" && userOrder.status !== "cancelled";
 
@@ -13,7 +13,7 @@ export async function Orders() {
     }
   }
 
-  if (!userOrder) {
+  if (!userOrder.id) {
     return null;
   }
 
