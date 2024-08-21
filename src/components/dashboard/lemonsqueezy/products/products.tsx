@@ -7,7 +7,7 @@ export async function Products() {
   const userOrder = await getUserOrder();
   let allProducts: NewProduct[] = await db.select().from(products);
 
-  if (userOrder.id) {
+  if (userOrder?.id) {
     const hasValidOrder =
       userOrder.status !== "unpaid" && userOrder.status !== "cancelled";
 
