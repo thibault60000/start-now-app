@@ -150,6 +150,7 @@ export type NewWebhookEvent = typeof webhookEvents.$inferInsert;
 export type NewSubscription = typeof subscriptions.$inferInsert;
 export type NewProduct = typeof products.$inferInsert;
 export type NewOrder = typeof orders.$inferInsert;
+export type Account = typeof accounts.$inferInsert;
 
 export const sql = neon<boolean, boolean>(process.env.POSTGRES_URL);
 export const db = drizzle(sql);

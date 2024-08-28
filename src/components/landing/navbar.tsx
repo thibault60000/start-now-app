@@ -139,12 +139,16 @@ export function Navbar() {
 
         {/* Pricing */}
         <NavigationMenuItem>
-          <Link href="#pricing">Pricing</Link>
+          <Link href="#pricing">
+            <span className="text-sm font-medium">Pricing</span>
+          </Link>
         </NavigationMenuItem>
 
         {/* Documentation */}
         <NavigationMenuItem>
-          <Link href="#documentation">Documentation</Link>
+          <Link href="#documentation">
+            <span className="text-sm font-medium">Documentation</span>
+          </Link>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
