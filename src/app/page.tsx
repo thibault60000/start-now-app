@@ -3,15 +3,17 @@ import { Example } from "@/components/landing/example";
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
 import { Libraries } from "@/components/landing/librairies";
+import { Pricing } from "@/components/landing/pricing";
 
 export default function Home() {
   return (
-    <main className="">
+    <main className="pb-1">
       <Header />
       <Hero />
       <Libraries />
       <Example />
       <Bento />
+      <Pricing />
     </main>
   );
 }

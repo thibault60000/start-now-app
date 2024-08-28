@@ -1,7 +1,7 @@
 "use client";
 
 import React, { forwardRef, useRef } from "react";
-
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { AnimatedBeam } from "@/components/magicui/animated-beam";
 
@@ -24,11 +24,7 @@ const Circle = forwardRef<
 
 Circle.displayName = "Circle";
 
-export function AnimatedBeamLanding({
-  className,
-}: {
-  className?: string;
-}) {
+export function AnimatedBeamLanding({ className }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const div1Ref = useRef<HTMLDivElement>(null);
   const div2Ref = useRef<HTMLDivElement>(null);
@@ -46,7 +42,7 @@ export function AnimatedBeamLanding({
       )}
       ref={containerRef}
     >
-      <div className="flex size-full flex-row items-stretch justify-between gap-10 max-w-lg">
+      <div className="flex size-full max-w-lg flex-row items-stretch justify-between gap-10">
         <div className="flex flex-col justify-center gap-2">
           <Circle ref={div1Ref}>
             <Icons.checkly />
@@ -55,7 +51,7 @@ export function AnimatedBeamLanding({
             <Icons.playwright />
           </Circle>
           <Circle ref={div5Ref}>
-            <Icons.jest /> 
+            <Icons.jest />
           </Circle>
           <Circle ref={div3Ref}>
             <Icons.percy />
@@ -109,25 +105,45 @@ export function AnimatedBeamLanding({
 
 const Icons = {
   checkly: () => (
-   <img src="https://opsmatters.com/sites/default/files/logos/checkly-thumb2.png" alt="Checkly" /> 
+    <Image
+      src="https://opsmatters.com/sites/default/files/logos/checkly-thumb2.png"
+      alt="Checkly"
+    />
   ),
   playwright: () => (
-    <img src="https://seeklogo.com/images/P/playwright-logo-22FA8B9E63-seeklogo.com.png" alt="Playwright" /> 
+    <Image
+      src="https://seeklogo.com/images/P/playwright-logo-22FA8B9E63-seeklogo.com.png"
+      alt="Playwright"
+    />
   ),
   percy: () => (
-    <img src="https://www.clipartmax.com/png/middle/362-3620395_percy-san-francisco-california-percy-io.png" alt="Percy" /> 
+    <Image
+      src="https://www.clipartmax.com/png/middle/362-3620395_percy-san-francisco-california-percy-io.png"
+      alt="Percy"
+    />
   ),
   github: () => (
-    <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="Checkly" /> 
+    <Image
+      src="https://cdn-icons-png.flaticon.com/512/25/25231.png"
+      alt="Checkly"
+    />
   ),
   jest: () => (
-    <img src="https://e7.pngegg.com/pngimages/755/519/png-clipart-jest-logo-tech-companies-thumbnail.png" alt="Checkly" /> 
+    <Image
+      src="https://e7.pngegg.com/pngimages/755/519/png-clipart-jest-logo-tech-companies-thumbnail.png"
+      alt="Checkly"
+    />
   ),
   nextjs: () => (
-    <img src="https://w7.pngwing.com/pngs/87/586/png-transparent-next-js-hd-logo.png" alt="Checkly" /> 
+    <Image
+      src="https://w7.pngwing.com/pngs/87/586/png-transparent-next-js-hd-logo.png"
+      alt="Checkly"
+    />
   ),
   vercel: () => (
-    <img src="https://seeklogo.com/images/V/vercel-logo-F748E39008-seeklogo.com.png" alt="Vercel" />
+    <Image
+      src="https://seeklogo.com/images/V/vercel-logo-F748E39008-seeklogo.com.png"
+      alt="Vercel"
+    />
   ),
-  
 };

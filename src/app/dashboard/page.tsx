@@ -15,13 +15,9 @@ export default async function Page() {
     <DashboardContent title="Dashboard">
       <h2>Welcome to your personal space</h2>
 
-      {user && (
-        <UserProfile />
-      )}
+      {user && <UserProfile />}
 
-      {!hasWh && (
-        <SetupWebhookBlock />
-      )}
+      {!hasWh && <SetupWebhookBlock />}
     </DashboardContent>
   );
 }

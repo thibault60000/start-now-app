@@ -102,6 +102,4 @@ You need to turn off the **Test mode** in your Lemon Squeezy store and add a new
 
 You also need to create a new webhook in your live store. Make sure you add the signing secret into the `LEMONSQUEEZY_WEBHOOK_SECRET` variable on your server.
 
-
-
 https://github.com/streamich/react-use?tab=readme-ov-file

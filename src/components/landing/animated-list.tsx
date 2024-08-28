@@ -13,32 +13,32 @@ interface Item {
 
 let notifications = [
   {
-    name: "Payment received",
-    description: "Magic UI",
-    time: "15m ago",
+    name: "Authentication",
+    description: "with Auth.JS",
+    time: "4 hours",
 
     icon: "💸",
     color: "#00C9A7",
   },
   {
-    name: "User signed up",
-    description: "Magic UI",
-    time: "10m ago",
-    icon: "👤",
+    name: "Payment",
+    description: "with LemonSqueezy",
+    time: "4 hours",
+    icon: "💰",
     color: "#FFB800",
   },
   {
-    name: "New message",
-    description: "Magic UI",
-    time: "5m ago",
-    icon: "💬",
+    name: "ORM & Database",
+    description: "with Drizzle and Neon",
+    time: "4 hours",
+    icon: "💸",
     color: "#FF3D71",
   },
   {
-    name: "New event",
-    description: "Magic UI",
-    time: "2m ago",
-    icon: "🗞️",
+    name: "CI & CD",
+    description: "Github Actions",
+    time: "5 hours",
+    icon: "🤑",
     color: "#1E86FF",
   },
 ];
@@ -82,15 +82,11 @@ const Notification = ({ name, description, icon, color, time }: Item) => {
   );
 };
 
-export function AnimatedListLanding({
-  className,
-}: {
-  className?: string;
-}) {
+export function AnimatedListLanding({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex h-[500px] w-full flex-col p-6 overflow-hidden rounded-lg border bg-background md:shadow-xl",
+        "relative flex h-[500px] w-full flex-col overflow-hidden rounded-lg border bg-background p-6 md:shadow-xl",
         className,
       )}
     >
