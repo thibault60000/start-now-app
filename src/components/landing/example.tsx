@@ -10,7 +10,7 @@ export const Example = () => {
   };
 
   return (
-    <div className="mx-auto my-20 max-w-[80%]">
+    <div id="example" className="mx-auto my-20 max-w-[80%]">
       <motion.div initial="hidden" animate="visible" variants={fadeIn}>
         <ShineBorder
           className="relative z-10 flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border bg-background md:shadow-xl"

@@ -106,44 +106,58 @@ export function AnimatedBeamLanding({ className }: { className?: string }) {
 const Icons = {
   checkly: () => (
     <Image
-      src="https://opsmatters.com/sites/default/files/logos/checkly-thumb2.png"
+      src="/images/checkly.png"
       alt="Checkly"
+      width={32}
+      height={32}
     />
   ),
   playwright: () => (
     <Image
-      src="https://seeklogo.com/images/P/playwright-logo-22FA8B9E63-seeklogo.com.png"
+      src="/images/playwright.png"
       alt="Playwright"
+       width={32}
+      height={32}
     />
   ),
   percy: () => (
     <Image
-      src="https://www.clipartmax.com/png/middle/362-3620395_percy-san-francisco-california-percy-io.png"
+      src="/images/percy.png"
       alt="Percy"
+       width={32}
+      height={32}
     />
   ),
   github: () => (
     <Image
-      src="https://cdn-icons-png.flaticon.com/512/25/25231.png"
+      src="/images/github.png"
       alt="Checkly"
+       width={32}
+      height={32}
     />
   ),
   jest: () => (
     <Image
-      src="https://e7.pngegg.com/pngimages/755/519/png-clipart-jest-logo-tech-companies-thumbnail.png"
-      alt="Checkly"
+      src="/images/jest.png"
+      alt="Jest"
+       width={32}
+      height={32}
     />
   ),
   nextjs: () => (
     <Image
-      src="https://w7.pngwing.com/pngs/87/586/png-transparent-next-js-hd-logo.png"
-      alt="Checkly"
+      src="/images/nextjs.png"
+      alt="Nextjs"
+       width={32}
+      height={32}
     />
   ),
   vercel: () => (
     <Image
-      src="https://seeklogo.com/images/V/vercel-logo-F748E39008-seeklogo.com.png"
+      src="/images/vercel.png"
       alt="Vercel"
+       width={32}
+      height={32}
     />
   ),
 };

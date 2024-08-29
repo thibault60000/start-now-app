@@ -55,7 +55,7 @@ const ReviewCard = ({
 
 export function Libraries() {
   return (
-    <div className="relative flex h-[330px] w-full flex-col items-center justify-center overflow-hidden bg-background ">
+    <div id="libraries" className="relative flex h-[330px] w-full flex-col items-center justify-center overflow-hidden bg-background ">
       <motion.div initial="hidden" animate="visible" variants={fadeIn}>
         <Marquee pauseOnHover className="[--duration:20s]">
           {firstRow.map((review) => (
