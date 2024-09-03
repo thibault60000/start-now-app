@@ -148,7 +148,7 @@ const Icons = {
     <Image
       src="/images/nextjs.png"
       alt="Nextjs"
-       width={32}
+      width={32}
       height={32}
     />
   ),

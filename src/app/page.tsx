@@ -4,6 +4,7 @@ import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
 import { Libraries } from "@/components/landing/librairies";
 import { Pricing } from "@/components/landing/pricing";
+import { Video } from "@/components/landing/video";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <Header />
       <Hero />
       <Libraries />
+      <Video />
       {/* <Example /> */}
       <Bento />
       <Pricing />

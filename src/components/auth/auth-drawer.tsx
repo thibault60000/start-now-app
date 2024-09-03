@@ -97,7 +97,7 @@ export function AuthDrawer({
 
 function SignInForm({ label = "Sign in" }: { label: string }) {
   return (
-    <>
+    <div className="flex flex-col gap-2 items-start pl-4 my-10 sm:flex-row sm:my-3 sm:gap-4 md:flex-col md:gap-2">
       {/* Github */}
       <form
         action={async () => {
@@ -132,6 +132,6 @@ function SignInForm({ label = "Sign in" }: { label: string }) {
           {label} with Facebook
         </SubmitButton>
       </form>
-    </>
+    </div>
   );
 }
