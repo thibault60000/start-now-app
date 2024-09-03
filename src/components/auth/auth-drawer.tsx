@@ -97,7 +97,7 @@ export function AuthDrawer({
 
 function SignInForm({ label = "Sign in" }: { label: string }) {
   return (
-    <div className="flex flex-col gap-2 items-start pl-4 my-10 sm:flex-row sm:my-3 sm:gap-4 md:flex-col md:gap-2">
+    <div className="my-10 flex flex-col items-start gap-2 pl-4 sm:my-3 sm:flex-row sm:gap-4 md:flex-col md:gap-2">
       {/* Github */}
       <form
         action={async () => {

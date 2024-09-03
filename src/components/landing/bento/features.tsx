@@ -1,9 +1,4 @@
-import {
-  FileTextIcon,
-  Globe,
-  Share2Icon,
-  TimerIcon,
-} from "lucide-react";
+import { FileTextIcon, Globe, Share2Icon, TimerIcon } from "lucide-react";
 import Marquee from "@/components/magicui/marquee";
 import { cn } from "@/lib/utils";
 import { AnimatedBeamLanding } from "@/components/landing/animated-beam";

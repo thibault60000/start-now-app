@@ -15,7 +15,10 @@ const fadeIn = {
 
 export function Hero() {
   return (
-    <div id="hero" className="relative mt-24 flex h-[450px] w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-background">
+    <div
+      id="hero"
+      className="relative mt-24 flex h-[450px] w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-background"
+    >
       {/* Dot Pattern */}
       <motion.div initial="hidden" animate="visible" variants={fadeIn}>
         <DotPattern

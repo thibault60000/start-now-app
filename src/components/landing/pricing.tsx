@@ -1,21 +1,23 @@
-import { MagicCard } from "@/components/magicui/magic-card";
 import { ShoppingCart } from "lucide-react";
+import { MagicCard } from "@/components/magicui/magic-card";
 
 export const Pricing = () => {
   return (
     <div
       id="pricing"
-      className={"mx-auto my-20 flex max-w-[80%] w-full lg:w-fit  items-center justify-center"}
+      className={
+        "mx-auto my-20 flex w-full max-w-[80%] items-center  justify-center lg:w-fit"
+      }
     >
       <MagicCard
         className="w-full cursor-pointer flex-col items-center justify-center whitespace-nowrap text-4xl shadow-2xl"
         gradientColor={"#D9D9D955"}
       >
-        <div className="text-2xl w-full font-bold !px-8 !pt-6 !pb-3 lg:!px-20 lg:!pt-10 lg:!pb-4 ">
+        <div className="w-full !px-8 !pb-3 !pt-6 text-2xl font-bold lg:!px-20 lg:!pb-4 lg:!pt-10 ">
           Full access{" "}
           <span className="rounded-full bg-amber-500 px-3 py-1">59.99 $</span>
         </div>
-        <ul className=" flex flex-col gap-0 text-[16px] !px-8 !pb-6 lg:!px-20 lg:!pb-10 lg:!pt-6">
+        <ul className=" flex flex-col gap-0 !px-8 !pb-6 text-[16px] lg:!px-20 lg:!pb-10 lg:!pt-6">
           <li>- NextJS boilerplate</li>
           <li> - Auth with multiple providers </li>
           <li> - Database and ORM</li>
@@ -28,10 +30,10 @@ export const Pricing = () => {
           <li> - Lifetime updates</li>
         </ul>
 
-      <div className="w-full !px-8 !pb-6">
-        <button className="mt-4 w-full flex items-center justify-center gap-3 rounded-lg bg-amber-500 px-4 py-1 text-[20px] hover:bg-amber-600">
-          <ShoppingCart /> Buy Now
-        </button>
+        <div className="w-full !px-8 !pb-6">
+          <button className="mt-4 flex w-full items-center justify-center gap-3 rounded-lg bg-amber-500 px-4 py-1 text-[20px] hover:bg-amber-600">
+            <ShoppingCart /> Buy Now
+          </button>
         </div>
       </MagicCard>
     </div>

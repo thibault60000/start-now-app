@@ -71,7 +71,7 @@ export const reviews = [
   {
     name: "Vercel",
     body: "Vercel gives developers the frameworks, workflows and infrastructure to build a fasteer, more personalized web with one click deployment",
-    img: "/images/vercel.png"
+    img: "/images/vercel.png",
   },
   {
     name: "Jest",

@@ -35,7 +35,12 @@ export const UserProfile = async () => {
           {user.image && (
             <li>
               <strong>Profile Picture</strong>
-              <Image src={user.image} alt="user image" width={100} height={100} />
+              <Image
+                src={user.image}
+                alt="user image"
+                width={100}
+                height={100}
+              />
             </li>
           )}
         </ul>

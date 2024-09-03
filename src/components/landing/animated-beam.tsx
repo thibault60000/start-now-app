@@ -105,59 +105,29 @@ export function AnimatedBeamLanding({ className }: { className?: string }) {
 
 const Icons = {
   checkly: () => (
-    <Image
-      src="/images/checkly.png"
-      alt="Checkly"
-      width={32}
-      height={32}
-    />
+    <Image src="/images/checkly.png" alt="Checkly" width={32} height={32} />
   ),
   playwright: () => (
     <Image
       src="/images/playwright.png"
       alt="Playwright"
-       width={32}
-      height={32}
-    />
-  ),
-  percy: () => (
-    <Image
-      src="/images/percy.png"
-      alt="Percy"
-       width={32}
-      height={32}
-    />
-  ),
-  github: () => (
-    <Image
-      src="/images/github.png"
-      alt="Checkly"
-       width={32}
-      height={32}
-    />
-  ),
-  jest: () => (
-    <Image
-      src="/images/jest.png"
-      alt="Jest"
-       width={32}
-      height={32}
-    />
-  ),
-  nextjs: () => (
-    <Image
-      src="/images/nextjs.png"
-      alt="Nextjs"
       width={32}
       height={32}
     />
   ),
+  percy: () => (
+    <Image src="/images/percy.png" alt="Percy" width={32} height={32} />
+  ),
+  github: () => (
+    <Image src="/images/github.png" alt="Checkly" width={32} height={32} />
+  ),
+  jest: () => (
+    <Image src="/images/jest.png" alt="Jest" width={32} height={32} />
+  ),
+  nextjs: () => (
+    <Image src="/images/nextjs.png" alt="Nextjs" width={32} height={32} />
+  ),
   vercel: () => (
-    <Image
-      src="/images/vercel.png"
-      alt="Vercel"
-       width={32}
-      height={32}
-    />
+    <Image src="/images/vercel.png" alt="Vercel" width={32} height={32} />
   ),
 };

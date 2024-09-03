@@ -5,7 +5,7 @@ import { features } from "./bento/features";
 
 export function Bento() {
   return (
-    <div id="bento" className="mx-auto max-w-[80%] mt-20">
+    <div id="bento" className="mx-auto mt-20 max-w-[80%]">
       <BentoGrid>
         {features.map((feature, idx) => (
           <BentoCard key={idx} {...feature} />
