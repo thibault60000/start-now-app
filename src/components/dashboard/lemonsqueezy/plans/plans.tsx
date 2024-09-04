@@ -55,7 +55,7 @@ export async function Plans({
 
   return (
     <div>
-      <h2 className='after:bg-surface-100 flex items-center after:ml-5 after:h-px after:grow after:content-[""]'>
+      <h2 className="rounded-lg bg-orange-500 p-2 text-center text-2xl font-semibold text-white">
         Plans
       </h2>
 

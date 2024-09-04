@@ -4,16 +4,14 @@ import { Order } from "./order";
 export async function Orders() {
   const userOrder = await getUserOrder();
 
-  if (userOrder.id) {
-    const hasValidOrder =
-      userOrder.status !== "unpaid" && userOrder.status !== "cancelled";
-
-    if (!hasValidOrder) {
-      return null;
-    }
+  if (!userOrder.id) {
+    return null;
   }
 
-  if (!userOrder.id) {
+  const hasValidOrder =
+    userOrder.status !== "unpaid" && userOrder.status !== "cancelled";
+
+  if (!hasValidOrder) {
     return null;
   }
 

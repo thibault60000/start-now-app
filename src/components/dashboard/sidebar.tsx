@@ -22,9 +22,9 @@ export async function Sidebar() {
   const hasOrder = order.length > 0;
 
   return (
-    <aside className="bg-surface-100/70 m-5 mr-0 flex flex-col gap-6 rounded-2xl px-3 pb-3 pt-5">
+    <aside className="bg-surface-100/70  flex flex-col gap-6 border-r border-gray-200 px-3 py-10 shadow-xl">
       {/* Logo */}
-      <div className="ml-4 flex size-10 items-center text-primary">
+      <div className="mb-3 ml-4 flex size-10 items-center text-primary">
         <Link href="/dashboard">
           <Logo />
         </Link>
@@ -60,7 +60,7 @@ export async function Sidebar() {
         </SidebarNav.Item>
       </SidebarNav>
 
-      <div className="mt-auto flex flex-col justify-stretch gap-3">
+      <div className="mt-auto flex flex-col justify-stretch gap-3 rounded-xl border border-gray-400 bg-gray-200">
         <UserMenu user={session?.user} />
       </div>
     </aside>

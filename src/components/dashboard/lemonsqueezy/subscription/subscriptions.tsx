@@ -1,3 +1,4 @@
+import { ExclamationTriangleIcon } from "@radix-ui/react-icons";
 import { type SubscriptionStatusType } from "@/types/types";
 import { cn, isValidSubscription } from "@/lib/utils";
 import { db, plans, type NewSubscription } from "@/db/schema";
@@ -15,9 +16,12 @@ export async function Subscriptions() {
 
   if (userSubscriptions.length === 0) {
     return (
-      <p className="not-prose mb-2">
-        It appears that you do not have any subscriptions. Please choose a
-        subscription plan to continue
+      <p className="not-prose mb-2 flex items-center gap-2">
+        <ExclamationTriangleIcon />{" "}
+        <span>
+          It appears that you do not have any subscriptions. Please choose a
+          subscription plan to continue
+        </span>
       </p>
     );
   }

@@ -2,7 +2,7 @@
 
 import { type User } from "next-auth";
 import { useState } from "react";
-import { ChevronUp, LogOut } from "lucide-react";
+import { ChevronDown, ChevronUp, LogOut } from "lucide-react";
 import { logout } from "@/lib/auth";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import {
@@ -16,11 +16,12 @@ import { ButtonLoading } from "../ui/loader";
 export function UserMenu(props: { user?: User }) {
   const { user } = props;
   const [loading, setLoading] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   if (!user) return null;
 
   return (
-    <DropdownMenu>
+    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger
         className="text-surface-700 hover:bg-surface-700/5 hover:text-surface-900 focus-visible:bg-surface-900/5 focus-visible:text-surface-900 group flex w-full items-center justify-between gap-3 rounded-md px-4 py-2 transition-colors focus:outline-none disabled:pointer-events-none"
         disabled={loading}
@@ -43,7 +44,7 @@ export function UserMenu(props: { user?: User }) {
             </div>
           </div>
 
-          <ChevronUp />
+          {isOpen ? <ChevronDown /> : <ChevronUp />}
         </>
       </DropdownMenuTrigger>
 
@@ -55,9 +56,8 @@ export function UserMenu(props: { user?: User }) {
           }}
         >
           <>
-            <span className="flex items-center gap-2">
-              {" "}
-              <LogOut /> Sign out
+            <span className="hover-bg-surface-700/5 hover:text-surface-900 focus-visible:bg-surface-900/5 focus-visible:text-surface-900 flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 transition-colors">
+              <LogOut /> Logout
             </span>
           </>
         </DropdownMenuItem>

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { loginGithub, loginGoogle, loginFacebook } from "@/lib/auth";
 import {
@@ -25,23 +24,32 @@ import { GithubIcon } from "../icons/github";
 import { FacebookIcon } from "../icons/facebook";
 import { GoogleIcon } from "../icons/google";
 
-export function AuthDrawer({
-  type = "sign-in",
+export function SignIn({
+  isOpen = false,
+  onOpen,
+  onClose,
 }: {
+  isOpen: boolean;
+  onOpen: () => void;
+  onClose: () => void;
   type: "sign-in" | "sign-up";
 }) {
-  const [open, setOpen] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 768px)");
-
-  const label: string = type === "sign-in" ? "Sign in" : "Sign Up";
 
   if (isDesktop) {
     return (
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog
+        open={isOpen}
+        onOpenChange={() => {
+          if (isOpen) {
+            onClose();
+          }
+        }}
+      >
         {/* Trigger  */}
         <DialogTrigger asChild>
-          <Button variant={type === "sign-in" ? "outline" : "default"}>
-            {label}
+          <Button onClick={onOpen} variant={"outline"}>
+            Sign in
           </Button>
         </DialogTrigger>
 
@@ -49,40 +57,47 @@ export function AuthDrawer({
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             {/* Title */}
-            <DialogTitle>{label}</DialogTitle>
+            <DialogTitle>Sign In</DialogTitle>
             {/* Description */}
             <DialogDescription>
-              {label} to your account to continue.
+              Sign In to your account to continue.
             </DialogDescription>
           </DialogHeader>
 
           {/* Form */}
-          <SignInForm label={label} />
+          <SignInForm label="Sign In" />
         </DialogContent>
       </Dialog>
     );
   }
 
   return (
-    <Drawer open={open} onOpenChange={setOpen}>
+    <Drawer
+      open={isOpen}
+      onOpenChange={() => {
+        if (isOpen) {
+          onClose();
+        }
+      }}
+    >
       {/* Trigger */}
       <DrawerTrigger asChild>
-        <Button variant="outline">{label}</Button>
+        <Button variant="outline">Sign In</Button>
       </DrawerTrigger>
 
       {/* Content */}
       <DrawerContent>
         <DrawerHeader className="text-left">
           {/* Title */}
-          <DrawerTitle>{label}</DrawerTitle>
+          <DrawerTitle>Sign in</DrawerTitle>
 
           {/* Description */}
           <DrawerDescription>
-            {label} to your account to continue.
+            Sign in to your account to continue.
           </DrawerDescription>
         </DrawerHeader>
         {/* Form */}
-        <SignInForm label={label} />
+        <SignInForm label="Sign in" />
 
         {/* Footer */}
         <DrawerFooter className="pt-2">

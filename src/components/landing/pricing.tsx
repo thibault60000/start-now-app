@@ -1,7 +1,10 @@
 import { ShoppingCart } from "lucide-react";
 import { MagicCard } from "@/components/magicui/magic-card";
+import { useAuthDrawer } from "@/app/hooks/use-auth-drawer";
 
 export const Pricing = () => {
+  const { openDrawer } = useAuthDrawer();
+
   return (
     <div
       id="pricing"
@@ -31,7 +34,10 @@ export const Pricing = () => {
         </ul>
 
         <div className="w-full !px-8 !pb-6">
-          <button className="mt-4 flex w-full items-center justify-center gap-3 rounded-lg bg-amber-500 px-4 py-1 text-[20px] hover:bg-amber-600">
+          <button
+            onClick={openDrawer}
+            className="mt-4 flex w-full items-center justify-center gap-3 rounded-lg bg-amber-500 px-4 py-1 text-[20px] hover:bg-amber-600"
+          >
             <ShoppingCart /> Buy Now
           </button>
         </div>

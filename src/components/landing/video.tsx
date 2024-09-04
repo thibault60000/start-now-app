@@ -15,14 +15,14 @@ export function Video() {
         <HeroVideoDialog
           className="block dark:hidden"
           animationStyle="top-in-bottom-out"
-          videoSrc="https://www.youtube.com/watch?v=eVnBU77pt-A"
+          videoSrc="https://www.youtube.com/embed/eVnBU77pt-A?si=TCQa5KMLubjd8__c"
           thumbnailSrc="/images/thumbnail.png"
           thumbnailAlt="Hero Video"
         />
         <HeroVideoDialog
           className="hidden dark:block"
           animationStyle="top-in-bottom-out"
-          videoSrc="https://www.youtube.com/watch?v=eVnBU77pt-A"
+          videoSrc="https://www.youtube.com/embed/eVnBU77pt-A?si=TCQa5KMLubjd8__c"
           thumbnailSrc="/images/thumbnail.png"
           thumbnailAlt="Hero Video"
         />

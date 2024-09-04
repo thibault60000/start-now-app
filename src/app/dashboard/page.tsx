@@ -13,7 +13,9 @@ export default async function Page() {
   const user = session?.user;
   return (
     <DashboardContent title="Dashboard">
-      <h2>Welcome to your personal space</h2>
+      <h2 className="text-surface-700 text-2xl font-semibold">
+        Welcome to your personal space
+      </h2>
 
       {user && <UserProfile />}
 
