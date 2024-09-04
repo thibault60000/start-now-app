@@ -1,4 +1,4 @@
-import { Rocket } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export const Logo = () => {
@@ -8,7 +8,7 @@ export const Logo = () => {
         "flex items-center gap-2 whitespace-pre font-orbitron text-xl",
       )}
     >
-      <Rocket className="text-orange-500" strokeWidth={2} />{" "}
+      <Image src="/images/logo1.png" alt="Logo" width={40} height={40} />
       <span>
         Start <strong>Now </strong>
       </span>
