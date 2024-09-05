@@ -81,6 +81,10 @@ const config = {
             opacity: "0",
           },
         },
+        "background-position-spin": {
+          "0%": { backgroundPosition: "top center" },
+          "100%": { backgroundPosition: "bottom center" },
+        },
         gradient: {
           to: {
             backgroundPosition: "var(--bg-size) 0",
@@ -89,6 +93,10 @@ const config = {
         marquee: {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(calc(-100% - var(--gap)))" },
+        },
+        pulse: {
+          "0%, 100%": { boxShadow: "0 0 0 0 var(--pulse-color)" },
+          "50%": { boxShadow: "0 0 0 8px var(--pulse-color)" },
         },
         "marquee-vertical": {
           from: { transform: "translateY(0)" },
@@ -122,7 +130,10 @@ const config = {
         marquee: "marquee var(--duration) linear infinite",
         "marquee-vertical": "marquee-vertical var(--duration) linear infinite",
         "spin-around": "spin-around calc(var(--speed) * 2) infinite linear",
+        pulse: "pulse var(--duration) ease-out infinite",
         slide: "slide var(--speed) ease-in-out infinite alternate",
+        backgroundPositionSpin:
+          "background-position-spin 3000ms infinite alternate",
       },
     },
   },

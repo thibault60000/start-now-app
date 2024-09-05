@@ -10,7 +10,7 @@ const fadeIn = {
 
 export function Video() {
   return (
-    <div className="2xl:maw-w-[50%] relative mx-auto max-w-[80%] pb-14 pt-20 xl:max-w-[60%]">
+    <div className="relative mx-auto max-w-[95%] pb-14 pt-20 xl:max-w-[60%] 2xl:max-w-[50%]">
       <motion.div initial="hidden" animate="visible" variants={fadeIn}>
         <HeroVideoDialog
           className="block dark:hidden"

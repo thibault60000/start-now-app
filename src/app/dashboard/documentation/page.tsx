@@ -14,7 +14,7 @@ export default function SubscriptionPage() {
       title="Documentation"
       subtitle="All explanations to understand your boilerplate to create your perfect project"
     >
-      <dl className="flex flex-col gap-2">
+      <dl id="documentation" className="flex flex-col gap-2">
         <Suspense fallback={<CardSkeleton className="h-[106px]" />}>
           {/* 1. Download */}
           <dt>
@@ -210,7 +210,7 @@ export default function SubscriptionPage() {
                   - First, you need to generate a random secret key for{" "}
                   <code>AUTH_SECRET</code> in your <code>.env</code> file. On
                   Linux/MacOS you can use <code>openssl rand -hex 32</code>. On
-                  windows, use
+                  windows, use{" "}
                   <a href="https://generate-secret.now.sh/3">this tool</a>
                 </p>
                 <p>

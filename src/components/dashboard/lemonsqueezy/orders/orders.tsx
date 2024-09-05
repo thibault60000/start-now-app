@@ -1,10 +1,11 @@
 import { getUserOrder } from "@/lib/lemonsqueezy";
+import { type NewOrder } from "@/db/schema";
 import { Order } from "./order";
 
 export async function Orders() {
-  const userOrder = await getUserOrder();
+  const userOrder: NewOrder | null = await getUserOrder();
 
-  if (!userOrder.id) {
+  if (!userOrder) {
     return null;
   }
 

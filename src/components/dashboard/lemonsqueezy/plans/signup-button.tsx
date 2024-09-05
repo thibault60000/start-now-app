@@ -50,7 +50,6 @@ export const SignupButton = forwardRef<ButtonElement, ButtonProps>(
       }
     }, []);
 
-     
     const before = loading ? <LoaderCircle /> : isCurrent && <BadgeCheck />;
 
     return (

@@ -381,7 +381,7 @@ export async function processWebhookEvent(webhookEvent: NewWebhookEvent) {
   }
 }
 
-export async function getUserOrder() {
+export async function getUserOrder(): Promise<NewOrder | null> {
   const session = await auth();
   const userId = session?.user?.id;
 

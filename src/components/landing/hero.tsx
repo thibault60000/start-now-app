@@ -23,6 +23,7 @@ export function Hero() {
       className="relative mt-24 flex h-[450px] w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-background"
     >
       {/* Dot Pattern */}
+
       <motion.div initial="hidden" animate="visible" variants={fadeIn}>
         <DotPattern
           className={cn(
@@ -41,28 +42,36 @@ export function Hero() {
         initial="hidden"
         animate="visible"
         variants={fadeIn}
-        className="mt-8 flex items-center justify-center gap-4"
+        className="mt-8 flex flex-col  items-center justify-center gap-4"
       >
-        {/* Shop Button */}
-        <ShimmerButton
-          onClick={openDrawer}
-          className="shadow-2xl hover:border-orange-500"
-        >
-          <div className="flex items-center gap-4">
-            <ShoppingCart />
-            <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
-              Start Now
-            </span>
-          </div>
-        </ShimmerButton>
-        {/* NewsLetter */}
-        <Button
-          variant="outline"
-          className="z-10 flex items-center gap-2 rounded-full p-7 text-base font-medium leading-none tracking-tight"
-        >
-          <Mail className="size-4" />
-          Stay Informed
-        </Button>
+        <p className="z-10 rounded-xl border  bg-gray-100 px-3 py-0.5">
+          <span className="text-sm text-slate-600">
+            🚀Built with<span className="font-semibold"> Start Now</span>
+          </span>
+        </p>
+
+        <div className="mt-2 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          {/* Shop Button */}
+          <ShimmerButton
+            onClick={openDrawer}
+            className="shadow-2xl hover:border-orange-500"
+          >
+            <div className="flex items-center gap-4">
+              <ShoppingCart />
+              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
+                Start Now
+              </span>
+            </div>
+          </ShimmerButton>
+          {/* NewsLetter */}
+          <Button
+            variant="outline"
+            className="z-10 flex items-center gap-2 rounded-full p-7 text-base font-medium leading-none tracking-tight"
+          >
+            <Mail className="size-4" />
+            Stay Informed
+          </Button>
+        </div>
       </motion.div>
 
       {/* Backdrop */}

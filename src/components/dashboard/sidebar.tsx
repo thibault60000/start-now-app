@@ -60,7 +60,7 @@ export async function Sidebar() {
         </SidebarNav.Item>
       </SidebarNav>
 
-      <div className="mt-auto flex flex-col justify-stretch gap-3 rounded-xl border border-gray-400 bg-gray-200">
+      <div className="mt-auto flex flex-col justify-stretch gap-3 rounded-xl border border-gray-300 bg-gray-200">
         <UserMenu user={session?.user} />
       </div>
     </aside>

@@ -13,8 +13,12 @@ const AuthDrawerContext = createContext<AuthDrawerContextProps | undefined>(
 export const AuthDrawerProvider = ({ children }: { children: ReactNode }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const openDrawer = () => { setIsOpen(true); };
-  const closeDrawer = () => { setIsOpen(false); };
+  const openDrawer = () => {
+    setIsOpen(true);
+  };
+  const closeDrawer = () => {
+    setIsOpen(false);
+  };
 
   return (
     <AuthDrawerContext.Provider value={{ isOpen, openDrawer, closeDrawer }}>

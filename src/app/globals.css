@@ -82,3 +82,7 @@
     @apply my-0.5 whitespace-pre !bg-amber-500;
   }
 }
+
+#documentation h2 {
+  @apply border-b border-gray-300 pb-2 text-xl font-bold;
+}

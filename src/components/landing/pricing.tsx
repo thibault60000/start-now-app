@@ -1,24 +1,27 @@
 import { ShoppingCart } from "lucide-react";
-import { MagicCard } from "@/components/magicui/magic-card";
 import { useAuthDrawer } from "@/app/hooks/use-auth-drawer";
+import { NeonGradientCard } from "../magicui/neon-gradient-card";
+import PulsatingButton from "../magicui/pulsating-button";
 
 export const Pricing = () => {
   const { openDrawer } = useAuthDrawer();
 
   return (
-    <div
-      id="pricing"
+    <NeonGradientCard
       className={
-        "mx-auto my-20 flex w-full max-w-[80%] items-center  justify-center lg:w-fit"
+        "mx-auto my-32 flex w-full max-w-[95%] items-center  justify-center lg:w-fit"
       }
+      neonColors={{
+        firstColor: "#d97706",
+        secondColor: "#f43f5e",
+      }}
     >
-      <MagicCard
-        className="w-full cursor-pointer flex-col items-center justify-center whitespace-nowrap text-4xl shadow-2xl"
-        gradientColor={"#D9D9D955"}
-      >
-        <div className="w-full !px-8 !pb-3 !pt-6 text-2xl font-bold lg:!px-20 lg:!pb-4 lg:!pt-10 ">
-          Full access{" "}
-          <span className="rounded-full bg-amber-500 px-3 py-1">59.99 $</span>
+      <div id="pricing">
+        <div className="flex w-full flex-wrap items-center gap-2 !px-8 !pb-3 !pt-6 text-2xl font-bold lg:!px-20 lg:!pb-4 lg:!pt-10 ">
+          <span>Full access </span>
+          <span className="whitespace-nowrap rounded-full bg-amber-500 px-3 py-1">
+            59.99 $
+          </span>
         </div>
         <ul className=" flex flex-col gap-0 !px-8 !pb-6 text-[16px] lg:!px-20 lg:!pb-10 lg:!pt-6">
           <li>- NextJS boilerplate</li>
@@ -34,14 +37,18 @@ export const Pricing = () => {
         </ul>
 
         <div className="w-full !px-8 !pb-6">
-          <button
+          <PulsatingButton
             onClick={openDrawer}
-            className="mt-4 flex w-full items-center justify-center gap-3 rounded-lg bg-amber-500 px-4 py-1 text-[20px] hover:bg-amber-600"
+            pulseColor="#f59e0b"
+            className="text-surface-600 mt-4 w-full rounded-lg bg-amber-500 p-3 text-[20px] hover:bg-amber-600"
           >
-            <ShoppingCart /> Buy Now
-          </button>
+            <span className="flex w-full  items-center justify-center gap-3 font-medium">
+              <ShoppingCart />
+              <span>Buy Now</span>
+            </span>
+          </PulsatingButton>
         </div>
-      </MagicCard>
-    </div>
+      </div>
+    </NeonGradientCard>
   );
 };

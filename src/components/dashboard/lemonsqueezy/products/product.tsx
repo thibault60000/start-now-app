@@ -8,17 +8,18 @@ export function Product({ product }: { product: NewProduct }) {
   const { description, productName, name, price } = product;
 
   return (
-    <Section className="not-prose">
+    <Section className="not-prose border-gray-200 bg-gray-200">
       <Section.Item className="flex-col items-start gap-2">
         <header className="flex w-full items-center justify-between">
           {name ? (
-            <h2 className="text-surface-900 text-lg">
+            <h2 className="text-surface-900 py-5 text-center text-lg font-medium leading-5">
               {productName} ({name})
             </h2>
           ) : null}
         </header>
         {description ? (
           <div
+            className="text-justify"
             dangerouslySetInnerHTML={{
               // Ideally sanitize the description first
               __html: description,
@@ -27,7 +28,7 @@ export function Product({ product }: { product: NewProduct }) {
         ) : null}
       </Section.Item>
 
-      <Section.Item className="flex-col items-start">
+      <Section.Item className="h-full flex-col items-start justify-end">
         <div>
           <span className="text-surface-900 mr-0.5 text-xl">
             {formatPrice(price)}
